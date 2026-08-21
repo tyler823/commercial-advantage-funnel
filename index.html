@@ -464,6 +464,14 @@ body{background:var(--navy2);color:var(--white);font-family:var(--font);overflow
 /* anchor offset so the fixed nav never covers a section heading */
 .anchor{scroll-margin-top:80px}
 
+/* the original CSS has an h2 em accent rule for every section that had a
+   headline — but the FAQ never had one, so add it here or the italic half
+   falls back to browser-default italic instead of the red accent */
+.faq-hdr h2 em{color:var(--red);font-style:normal}
+/* .video-section h2 gets its 36px breathing room from .vsub, which this
+   section has no copy for — restore the gap above the video frame */
+.video-inner h2 + .video-wrap{margin-top:36px}
+
 /* ── HEADER: nav links, tappable phone, CTA, scroll progress ── */
 .nav-links{display:flex;align-items:center;gap:26px;margin-right:28px}
 .nav-links a{
@@ -859,6 +867,8 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   ═══════════════════════════════════ -->
   <div class="video-section">
     <div class="video-inner">
+      <div class="video-eyebrow">What This Looks Like When It Happens</div>
+      <h2>Every Hour This Building Is Closed, <em>It's Losing Money</em></h2>
       <div class="video-wrap">
 
         <div class="video-ph">
@@ -1118,7 +1128,8 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   <div class="faq-section anchor" id="faq">
     <div class="faq-inner">
       <div class="faq-hdr">
-        <h2>FAQ</h2>
+        <div class="section-tag">Common Questions</div>
+        <h2>Questions Property Owners <em>Actually Ask</em></h2>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Is this insurance? <span class="faq-icon">+</span></button>

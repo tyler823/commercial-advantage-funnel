@@ -82,6 +82,11 @@ Insurance covers the repair. It does not cover the seven days you weren't open.
 
 ## 4. The Video
 
+**Eyebrow:** What This Looks Like When It Happens
+
+**Headline:**
+## Every Hour This Building Is Closed, *It's Losing Money*
+
 Keep the existing Vimeo damage footage.
 `[[The residential funnels use video 1170335388, which reads as a house. If there's commercial loss footage in your files — the flooded office from the brochure, a warehouse, a restaurant — swap it. A homeowner's flooded living room undercuts the whole page for a facility manager.]]`
 
@@ -128,8 +133,6 @@ Water is only half the risk. Thermal imaging shows heat the same way it shows mo
 **Also included every visit:**
 - Antimicrobial treatment
 - A written risk report documenting findings, recommendations, and changes since your last inspection
-
-**Callout:** Every report is documented and insurance-ready. If you ever do have a loss, you already have a paper trail showing the property was maintained.
 
 **Callout:** Every report is documented and insurance-ready. If you ever do have a loss, you already have a paper trail showing the property was maintained.
 
@@ -219,6 +222,11 @@ Most restoration companies dry the building and hand you to a general contractor
 ---
 
 ## 10. FAQ
+
+**Eyebrow:** Common Questions
+
+**Headline:**
+## Questions Property Owners *Actually Ask*
 
 **Is this insurance?**
 No. Insurance pays after a loss. Advantage works to prevent the loss, and if one happens anyway, your accumulated credit reduces what you pay out of pocket. There's no claim, no adjuster, and no denial.
