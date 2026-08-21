@@ -7,6 +7,55 @@
 <meta name="description" content="The average commercial water loss shuts down operations for 7 to 10 days. Mr. Restore Advantage Commercial uses quarterly inspections and thermal imaging to find the failure before it happens. Free property assessment for owners and property managers across DFW, Amarillo, and Oklahoma City."/>
 <link rel="preconnect" href="https://fonts.cdnfonts.com"/>
 <link href="https://fonts.cdnfonts.com/css/open-sauce-one" rel="stylesheet"/>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     GOOGLE ANALYTICS 4 — MEASUREMENT ID NOT SET YET
+
+     Put the real measurement ID on the GA4_MEASUREMENT_ID line below.
+     It looks like G-ABC1234XYZ. Until it is replaced, this block does
+     nothing at all: no script is downloaded and no data is sent, so
+     the page stays clean in the meantime.
+
+     This is the only analytics on the page. No Meta pixel, no Google
+     Ads tag, no other third-party script.
+
+     Events sent:
+       page_view              — automatic, on every page load
+       select_property_type   — the property-type selector in section 3
+       assessment_requested   — the conversion; successful form submit ONLY
+     ══════════════════════════════════════════════════════════════════ -->
+<script>
+/* ↓↓↓ REPLACE THE PLACEHOLDER ON THIS LINE ↓↓↓ */
+const GA4_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+/* ↑↑↑ REPLACE THE PLACEHOLDER ON THIS LINE ↑↑↑ */
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+
+/* Guard: only load GA4 once a real ID is in place. Requesting
+   gtag.js with the placeholder ID would 404 on every page load. */
+var GA4_READY = !/X{4,}/.test(GA4_MEASUREMENT_ID);
+
+if(GA4_READY){
+  var ga4 = document.createElement('script');
+  ga4.async = true;
+  ga4.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_MEASUREMENT_ID;
+  document.head.appendChild(ga4);
+
+  gtag('js', new Date());
+  /* This config call is what sends page_view for the current load.
+     Do not add a second manual page_view — every visit would count twice. */
+  gtag('config', GA4_MEASUREMENT_ID);
+}
+
+/* Single entry point for the two custom events, so nothing throws
+   before the ID is wired. Pre-launch it logs to the console instead. */
+function track(eventName, params){
+  if(!GA4_READY){ console.info('[GA4 not configured] ' + eventName, params || {}); return; }
+  gtag('event', eventName, params || {});
+}
+</script>
+
 <style>
 /* ============================================================
    BRAND PALETTE — Mr. Restore Brand Guide
@@ -856,9 +905,9 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   <!-- ═══════════════════════════════════
        4 — CLINT'S LETTER
        New section. No residential equivalent.
-       The src is URL-encoded (%20) because the source filename
-       contains literal spaces — an unencoded space works in some
-       local previews but fails on a live server.
+       clint-junell.png is a 400px square crop of the original
+       2000px headshot — 2x the 200px display size so it stays
+       sharp on retina, at ~7% of the file size.
   ═══════════════════════════════════ -->
   <div class="letter">
     <div class="letter-inner">
@@ -866,7 +915,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
       <h2>Why We Built This</h2>
       <div class="letter-grid">
         <div>
-          <img class="letter-photo" src="Clint%20Headshot%202026.png"
+          <img class="letter-photo" src="clint-junell.png" width="400" height="400"
                alt="Clint Junell, CEO of Mr. Restore"/>
           <div class="letter-name">Clint Junell</div>
           <div class="letter-title">CEO, Mr. Restore</div>
@@ -1300,6 +1349,13 @@ function selectProperty(key, el){
   el.classList.add('active');
   document.querySelectorAll('.prop-pane').forEach(p=>p.classList.remove('active'));
   document.getElementById('pp-'+key).classList.add('active');
+
+  /* which segments the page is actually attracting */
+  const label = el.querySelector('.tn');
+  track('select_property_type', {
+    property_type: key,
+    property_type_label: label ? label.textContent.trim() : key
+  });
 }
 
 /* ── FAQ ACCORDION — unchanged mechanics: one open at a time ── */
@@ -1364,6 +1420,17 @@ async function submitForm(e){
   }
 
   if(ok){
+    /* CONVERSION. Inside the success branch on purpose — a failed or
+       unconfigured webhook must never register as a conversion.
+       Only non-identifying qualifying fields are sent; GA4 forbids PII,
+       so no name, email, phone or address goes in here. */
+    track('assessment_requested', {
+      property_type:    payload.propertyType,
+      square_footage:   payload.squareFootage,
+      property_count:   payload.propertyCount,
+      state:            payload.state,
+      role:             payload.role
+    });
     document.getElementById('lead-form').style.display = 'none';
     document.getElementById('success-box').style.display = 'block';
   }else{
