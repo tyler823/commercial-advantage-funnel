@@ -560,12 +560,15 @@ a.plan-btn{display:block;text-align:center}
 .letter{background:var(--navy3);padding:80px 40px;border-top:1px solid rgba(255,255,255,.05)}
 .letter-inner{max-width:940px;margin:0 auto}
 .letter-grid{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start;margin-top:34px}
-.letter-ph{
-  width:200px;height:236px;background:var(--black);
-  border:1px solid rgba(255,255,255,.08);
-  display:flex;align-items:center;justify-content:center;
+.letter h2{font-size:clamp(28px,3.5vw,46px);font-weight:700;letter-spacing:-0.5px;line-height:1.08}
+.letter h2 em{color:var(--red);font-style:normal}
+/* circular crop on a blue ring — the same treatment as the residential
+   testimonial avatar (.av), scaled up to portrait size */
+.letter-photo{
+  width:200px;height:200px;display:block;
+  border-radius:50%;border:2px solid var(--blue);
+  background:var(--black);object-fit:cover;
 }
-.letter-ph span{font-size:40px;font-weight:700;color:rgba(56,40,235,.55);letter-spacing:3px}
 .letter-name{margin-top:16px;font-size:15px;font-weight:700}
 .letter-title{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
 .letter-body{border-left:3px solid var(--red);padding-left:30px}
@@ -673,7 +676,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   .cb-blocks{grid-template-columns:1fr}
   .tab-row.five{grid-template-columns:1fr}
   .letter-grid{grid-template-columns:1fr;gap:30px}
-  .letter-ph{width:100%;max-width:260px;height:200px}
+  .letter-photo{width:180px;height:180px}
   .proof-cols{grid-template-columns:1fr}
   .diff-card.wide .dc-body{grid-template-columns:1fr}
   .stat-bar{grid-template-columns:1fr;padding-bottom:56px}
@@ -851,59 +854,20 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   </div>
 
   <!-- ═══════════════════════════════════
-       4 — THE VIDEO
-       ─────────────────────────────────────────────────────────
-       PLACEHOLDER. There is no commercial fire or loss footage
-       on file yet, and the residential Funnel_Video.mp4 this
-       page used to point at does not exist in the repo.
-
-       TO DROP THE REAL VIDEO IN: delete the <div class="video-ph">
-       block below and un-comment the <video> block beneath it,
-       then commit the file to the repo root as
-       Commercial_Funnel_Video.mp4 (or change the <source src>).
-       To use Vimeo instead, replace the same block with the
-       iframe embed — .video-wrap already clips it correctly.
-       ─────────────────────────────────────────────────────────
-  ═══════════════════════════════════ -->
-  <div class="video-section">
-    <div class="video-inner">
-      <div class="video-eyebrow">What This Looks Like When It Happens</div>
-      <h2>Every Hour This Building Is Closed, <em>It's Losing Money</em></h2>
-      <div class="video-wrap">
-
-        <div class="video-ph">
-          <div class="ph-mark"></div>
-          <div class="ph-text">Commercial loss footage — pending</div>
-        </div>
-
-        <!-- REAL VIDEO GOES HERE — un-comment when the file lands:
-        <video controls preload="metadata">
-          <source src="Commercial_Funnel_Video.mp4" type="video/mp4"/>
-          Your browser does not support HTML5 video.
-        </video>
-        -->
-
-        <div class="video-caption">
-          <div class="vc-text"><strong>This is a building that stopped earning.</strong></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════
-       5 — CLINT'S LETTER
+       4 — CLINT'S LETTER
        New section. No residential equivalent.
-       PHOTO PLACEHOLDER: drop a portrait in the repo root as
-       clint-junell.jpg, then replace the <div class="letter-ph">
-       block with <img class="letter-ph" src="clint-junell.jpg"
-       alt="Clint Junell, CEO, Mr. Restore"/>
+       The src is URL-encoded (%20) because the source filename
+       contains literal spaces — an unencoded space works in some
+       local previews but fails on a live server.
   ═══════════════════════════════════ -->
   <div class="letter">
     <div class="letter-inner">
       <div class="section-tag">From Our Founder</div>
+      <h2>Why We Built This</h2>
       <div class="letter-grid">
         <div>
-          <div class="letter-ph"><span>CJ</span></div>
+          <img class="letter-photo" src="Clint%20Headshot%202026.png"
+               alt="Clint Junell, CEO of Mr. Restore"/>
           <div class="letter-name">Clint Junell</div>
           <div class="letter-title">CEO, Mr. Restore</div>
         </div>
@@ -925,7 +889,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   </div>
 
   <!-- ═══════════════════════════════════
-       6 — WHAT WE INSPECT
+       5 — WHAT WE INSPECT
   ═══════════════════════════════════ -->
   <div class="why-diff anchor" id="inspect">
     <div class="why-inner">
@@ -989,7 +953,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   </div>
 
   <!-- ═══════════════════════════════════
-       7 — THE CREDIT
+       6 — THE CREDIT
   ═══════════════════════════════════ -->
   <div class="credit-benefits">
     <div class="cb-inner">
@@ -1046,7 +1010,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   </div>
 
   <!-- ═══════════════════════════════════
-       8 — THE PROGRAM
+       7 — THE PROGRAM
        Single pricing block. Replaces the three residential tiers.
   ═══════════════════════════════════ -->
   <div class="plans-section anchor" id="program" style="padding-top:80px">
@@ -1083,7 +1047,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   </div>
 
   <!-- ═══════════════════════════════════
-       9 — PROOF
+       8 — PROOF
   ═══════════════════════════════════ -->
   <div class="proof">
     <div class="proof-inner">
@@ -1123,7 +1087,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   </div>
 
   <!-- ═══════════════════════════════════
-       10 — FAQ
+       9 — FAQ
   ═══════════════════════════════════ -->
   <div class="faq-section anchor" id="faq">
     <div class="faq-inner">
@@ -1183,7 +1147,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   </div>
 
   <!-- ═══════════════════════════════════
-       11 — THE FORM  ·  12 — CONFIRMATION
+       10 — THE FORM  ·  11 — CONFIRMATION
   ═══════════════════════════════════ -->
   <div class="conv-wrap anchor" id="assessment">
     <div class="conv-left">
@@ -1297,7 +1261,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
             information.</p>
         </form>
 
-        <!-- 12 — CONFIRMATION. Shown only on a genuine 2xx from the webhook. -->
+        <!-- 11 — CONFIRMATION. Shown only on a genuine 2xx from the webhook. -->
         <div class="success-box" id="success-box">
           <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
           <h2>Your Assessment Is Booked.</h2>
