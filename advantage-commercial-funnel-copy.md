@@ -80,18 +80,12 @@ Insurance covers the repair. It does not cover the seven days you weren't open.
 
 ---
 
-## 4. The Video
+## 4. Clint's Letter *(neither residential funnel has this — it's a real differentiator)*
 
-Keep the existing Vimeo damage footage.
-`[[The residential funnels use video 1170335388, which reads as a house. If there's commercial loss footage in your files — the flooded office from the brochure, a warehouse, a restaurant — swap it. A homeowner's flooded living room undercuts the whole page for a facility manager.]]`
+**Eyebrow:** From our founder
 
-**Caption:** This is a building that stopped earning.
-
----
-
-## 5. Clint's Letter *(neither residential funnel has this — it's a real differentiator)*
-
-**Section label:** From our founder
+**Headline:**
+## Why we built this
 
 Photo of Clint, name and title beneath.
 
@@ -105,7 +99,7 @@ Photo of Clint, name and title beneath.
 
 ---
 
-## 6. What We Inspect
+## 5. What We Inspect
 
 **Headline:**
 ## What a *commercial* inspection actually covers
@@ -131,11 +125,9 @@ Water is only half the risk. Thermal imaging shows heat the same way it shows mo
 
 **Callout:** Every report is documented and insurance-ready. If you ever do have a loss, you already have a paper trail showing the property was maintained.
 
-**Callout:** Every report is documented and insurance-ready. If you ever do have a loss, you already have a paper trail showing the property was maintained.
-
 ---
 
-## 7. The Credit
+## 6. The Credit
 
 **Headline:**
 ## Every dollar you pay *comes back*
@@ -161,7 +153,7 @@ Commercial deductibles are large. Commercial mitigation is expensive. Credit tha
 
 ---
 
-## 8. The Program
+## 7. The Program
 
 **Headline:**
 ## Advantage Commercial
@@ -188,7 +180,7 @@ Final pricing depends on square footage, property type, and number of locations.
 
 ---
 
-## 9. Proof
+## 8. Proof
 
 **Headline:**
 ## Trusted across North Texas and Oklahoma
@@ -218,7 +210,12 @@ Most restoration companies dry the building and hand you to a general contractor
 
 ---
 
-## 10. FAQ
+## 9. FAQ
+
+**Eyebrow:** Common questions
+
+**Headline:**
+## Questions property owners *actually ask*
 
 **Is this insurance?**
 No. Insurance pays after a loss. Advantage works to prevent the loss, and if one happens anyway, your accumulated credit reduces what you pay out of pocket. There's no claim, no adjuster, and no denial.
@@ -258,7 +255,7 @@ Your credit follows you as long as your subscription stays active and continuous
 
 ---
 
-## 11. The Form
+## 10. The Form
 
 **Section label:** Step 1 of 1
 
@@ -300,7 +297,7 @@ No cost, no obligation. A Mr. Restore Advantage specialist will contact you with
 
 ---
 
-## 12. Confirmation Page
+## 11. Confirmation Page
 
 ## Your assessment is booked.
 
@@ -308,7 +305,7 @@ A Mr. Restore Advantage specialist will contact you within one business day to s
 
 ---
 
-## 13. Build Notes
+## 12. Build Notes
 
 - **Tracking:** the conversion event on this funnel is `assessment_requested`, not a purchase. It must be wired separately from the residential funnels' conversion events or the ad reporting will be meaningless.
 - **Lead routing:** Tyler owns commercial leads. The GHL webhook gets wired after the funnel is built — until it is, the form must show a real error and the 877 number on failure, never a false success message.
