@@ -21,18 +21,18 @@ The two residential funnels sell a subscription directly. This one does not. **T
 ## 1. Header / Nav
 
 - Logo (Advantage lockup)
-- Links: The Risk · What We Inspect · The Program · FAQ
+- Links: The risk · What we inspect · The program · FAQ
 - Phone: **877-631-7576** (click-to-call on mobile — a facility manager with a problem right now will call, not fill out a form)
-- Button: **Request Free Assessment**
+- Button: **Request free assessment**
 
 ---
 
 ## 2. Hero
 
-**Eyebrow:** Commercial Property Protection · DFW · Amarillo · Oklahoma City
+**Eyebrow:** Commercial property protection · DFW · Amarillo · Oklahoma City
 
 **Headline:**
-# When the Building Goes Down, *So Does the Business*
+# When the building goes down, *so does the business*
 
 **Subhead:**
 The average commercial water loss shuts down operations for 7 to 10 days. For most businesses, the lost revenue costs more than the repair. The Mr. Restore Advantage Program uses quarterly inspections and thermal imaging to find the failure before it happens — and puts restoration credit in your account in case it happens anyway.
@@ -43,36 +43,36 @@ The average commercial water loss shuts down operations for 7 to 10 days. For mo
 |---|---|---|
 | Average operational shutdown after a commercial water loss | Of small businesses never reopen after a major water disaster | Cost of your property assessment |
 
-**Primary button:** Request My Free Assessment →
-**Secondary button:** See What It Costs to Go Dark
+**Primary button:** Request my free assessment →
+**Secondary button:** See what it costs to go dark
 
 ---
 
 ## 3. The Downtime Ladder *(the centerpiece — make this interactive)*
 
-**Section label:** The Real Cost
+**Section label:** The real cost
 
 **Headline:**
-## The Repair Bill Is *Not the Expensive Part*
+## The repair bill is *not the expensive part*
 
 **Intro:**
 Every commercial water loss has two invoices. The one from the restoration company, and the one nobody sends you — the revenue that stopped, the tenants who called, the payroll that ran while the doors were closed. Select your property type to see what a single event actually costs.
 
 ### Selector: visitor picks their property type
 
-**Retail / Storefront**
+**Retail / storefront**
 > A 7–10 day closure costs a small retail operation **$10,000 to $50,000** in lost sales. Foot traffic doesn't wait for you to reopen — it goes to whoever is open. And the customers you lose during a closure don't all come back.
 
-**Restaurant / Food Service**
+**Restaurant / food service**
 > Restaurants face **$25,000 to $100,000+** in lost revenue during a closure, and the exposure doesn't stop at the register. Spoiled inventory, a health department re-inspection, and staff who find work elsewhere while you're closed. `[[Do you have a restaurant loss you can reference? This is where a real one would land hardest.]]`
 
-**Logistics / Industrial / Warehouse**
+**Logistics / industrial / warehouse**
 > Distribution and industrial operations can lose **$250,000 or more** in a single interruption. Inventory damage, contract penalties, missed delivery windows, and downstream customers who start sourcing elsewhere.
 
-**Office Building / Campus**
+**Office building / campus**
 > A large office campus risks **losses in the millions**. Every tenant in the building has a lease with obligations you're now failing to meet — and every one of them is calculating whether to renew.
 
-**HOA / Multifamily / Association**
+**HOA / multifamily / association**
 > There's no lost revenue here, which is exactly why it hurts. A major water event in a common area means a **special assessment** owners didn't budget for, a **reserve fund** drained years ahead of schedule, and a board answering to every resident about why it wasn't caught earlier.
 
 **Closing line under the selector:**
@@ -91,7 +91,7 @@ Keep the existing Vimeo damage footage.
 
 ## 5. Clint's Letter *(neither residential funnel has this — it's a real differentiator)*
 
-**Section label:** From Our Founder
+**Section label:** From our founder
 
 Photo of Clint, name and title beneath.
 
@@ -108,7 +108,7 @@ Photo of Clint, name and title beneath.
 ## 6. What We Inspect
 
 **Headline:**
-## What a *Commercial* Inspection Actually Covers
+## What a *commercial* inspection actually covers
 
 **Intro:**
 Our IICRC-certified inspectors run a quarterly multi-point inspection across your entire property using professional thermal imaging. We're looking for four things — the four conditions that precede almost every commercial loss we're called out to.
@@ -138,7 +138,7 @@ Water is only half the risk. Thermal imaging shows heat the same way it shows mo
 ## 7. The Credit
 
 **Headline:**
-## Every Dollar You Pay *Comes Back*
+## Every dollar you pay *comes back*
 
 **Body:**
 100% of your monthly payment accumulates as restoration credit. If a covered water, fire, or storm event ever occurs and Mr. Restore performs the work, that credit applies directly against your mitigation cost or your deductible.
@@ -184,26 +184,26 @@ Final pricing depends on square footage, property type, and number of locations.
 
 **Multi-property line:** Managing more than one property? We quote portfolios custom, as a single agreement with one point of contact.
 
-**Button:** Get My Custom Quote →
+**Button:** Get my custom quote →
 
 ---
 
 ## 9. Proof
 
 **Headline:**
-## Trusted Across North Texas and Oklahoma
+## Trusted across North Texas and Oklahoma
 
-**Credential bar:** IICRC Certified · Fully Insured · BBB Accredited A+ Since 2015 · 6× Best of Denton County · 4.9★ from 1,000+ Reviews · 60-Minute Average DFW Response
+**Credential bar:** IICRC Certified · Fully insured · BBB Accredited A+ since 2015 · 6× Best of Denton County · 4.9★ from 1,000+ reviews · 60-minute average DFW response
 
 **Three-column block:**
 
-**18 Years, One Owner**
+**18 years, one owner**
 Mr. Restore has operated under the same ownership since 2008. We're not a franchise, and we're not a national call center — the person who answers your call works in your metro.
 
-**2,500+ Properties Restored**
+**2,500+ properties restored**
 Residential and commercial, across five offices and 60+ cities in two states. We've seen how these buildings fail, which is what makes the inspection worth something.
 
-**Mitigation and Rebuild, One Company**
+**Mitigation and rebuild, one company**
 Most restoration companies dry the building and hand you to a general contractor. We do both. One contract, one point of contact, from the 2 a.m. call to the final walkthrough — which is the difference between reopening in seven days and reopening in thirty.
 
 **Closing line:** We are not an insurance vendor. We don't take carrier program work, and we don't have a financial relationship with the company deciding what your property is worth. We work for the property owner.
@@ -263,7 +263,7 @@ Your credit follows you as long as your subscription stays active and continuous
 **Section label:** Step 1 of 1
 
 **Headline:**
-## Request Your *Free* Property Assessment
+## Request your *free* property assessment
 
 **Subhead:**
 No cost, no obligation. A Mr. Restore Advantage specialist will contact you within one business day to schedule a walkthrough of your property.
@@ -292,7 +292,7 @@ No cost, no obligation. A Mr. Restore Advantage specialist will contact you with
 | Number of Properties | dropdown: 1 · 2–5 · 6–20 · 20+ | yes |
 | Anything we should know? | textarea | no |
 
-**Button:** Request My Free Assessment →
+**Button:** Request my free assessment →
 
 **Fine print:** Not insurance. Your assessment is free with no obligation. By submitting you consent to be contacted by Mr. Restore Advantage. We never sell your information.
 
@@ -302,7 +302,7 @@ No cost, no obligation. A Mr. Restore Advantage specialist will contact you with
 
 ## 12. Confirmation Page
 
-## Your Assessment Is Booked.
+## Your assessment is booked.
 
 A Mr. Restore Advantage specialist will contact you within one business day to schedule your walkthrough. In the meantime, if you have an active water, fire, or storm emergency, don't wait for us to call — dial **877-631-7576** and we'll dispatch now.
 
@@ -313,4 +313,5 @@ A Mr. Restore Advantage specialist will contact you within one business day to s
 - **Tracking:** the conversion event on this funnel is `assessment_requested`, not a purchase. It must be wired separately from the residential funnels' conversion events or the ad reporting will be meaningless.
 - **Lead routing:** Tyler owns commercial leads. The GHL webhook gets wired after the funnel is built — until it is, the form must show a real error and the 877 number on failure, never a false success message.
 - **Mobile:** a large share of this traffic will come from the printed brochure's QR code, which means phone, in a parking lot, one-handed. The form must be short on mobile and the phone number must be tappable at the top.
+- **Headline case:** every headline, subhead, button and nav label above is in sentence case, per Mr. Restore Brand Guide v4.0. Title case is reserved for proper nouns (Mr. Restore, Advantage Commercial, IICRC, DFW, North Texas). All caps is reserved for labels and kickers of four words or fewer — which is why the hero eyebrow and the credential bar are set in sentence case rather than caps. `index.html` matches this file exactly.
 - **Brochure fixes before the next print run:** the middle panel says `mrrestore-advantage.com` while the back panel says `commercial.takeadvantage.app`. And the Vision paragraph says "every homeowner" on a commercial piece.
