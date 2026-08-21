@@ -3,715 +3,1121 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Advantage Commercial | When the Building Goes Down, So Does the Business</title>
+<title>Advantage Commercial | When the building goes down, so does the business</title>
 <meta name="description" content="The average commercial water loss shuts down operations for 7 to 10 days. Mr. Restore Advantage Commercial uses quarterly inspections and thermal imaging to find the failure before it happens. Free property assessment for owners and property managers across DFW, Amarillo, and Oklahoma City."/>
-<link rel="preconnect" href="https://fonts.cdnfonts.com"/>
-<link href="https://fonts.cdnfonts.com/css/open-sauce-one" rel="stylesheet"/>
-<style>
-/* ============================================================
-   BRAND PALETTE — Mr. Restore Brand Guide
-   Deep Sea Navy #0d2442 · Washed Black #272727 · Bright Red #ff3131 · Royal Blue #3828eb
-   Font: Open Sauce One
-   ============================================================ */
-:root{
-  --navy:#0d2442; --navy2:#0a1d38; --navy3:#0f2d52;
-  --black:#272727; --black2:#1e1e1e;
-  --red:#ff3131; --red2:#e01c1c;
-  --blue:#3828eb; --blue2:#2a1dc7;
-  --white:#ffffff; --off:#d6e0ef; --muted:#8fa8c4;
-  --font:'Open Sauce One','Nunito',sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--navy2);color:var(--white);font-family:var(--font);overflow-x:hidden}
+<!-- ═══════════════════════════════════════════════════════════════════
+     TYPEFACE — Mr. Restore Brand Guide v4.0
+     Open Sauce Sans is the official face. It is not published on Google
+     Fonts, so Open Sans loads here as the guide-specified substitute.
 
-/* ── NAV ── */
+     >>> WHEN MARKETING SUPPLIES THE OPEN SAUCE WEBFONT FILES <<<
+     Drop the .woff2 files in the repo root and add the @font-face blocks
+     below (weights 400 / 600 / 800 only — never fake-bold, never
+     stretch, never substitute a condensed or slab face). The font stack
+     in the :root token block already names "Open Sauce Sans" first, so
+     the page picks it up with no other change.
+
+       (wrap these in a style element, or move them into the token
+       stylesheet below)
+       @font-face{font-family:"Open Sauce Sans";src:url("OpenSauceSans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+       @font-face{font-family:"Open Sauce Sans";src:url("OpenSauceSans-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+       @font-face{font-family:"Open Sauce Sans";src:url("OpenSauceSans-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+     ═══════════════════════════════════════════════════════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════════════════════════════════════════════
+   MR. RESTORE — DESIGN TOKENS
+   Mr. Restore Brand Guide v4.0
+   ────────────────────────────────────────────────────────────────────────
+   PORTABILITY: this :root block is the whole design system. Copy it into
+   any other Mr. Restore property (the two residential funnels are next)
+   and every colour, font and type value travels with it. Nothing below
+   this block contains a literal colour, size, weight, line height or
+   tracking value — everything references a token declared here.
+   ════════════════════════════════════════════════════════════════════════ */
+:root{
+
+  /* ── BRAND ─────────────────────────────────────────────────────────────
+     Navy is the primary: full-bleed bands, headers, footers, and
+     headlines on light backgrounds.
+     Red is accent and urgency ONLY — primary CTA buttons, the emergency
+     phone number, single-word emphasis. Never a large background field.
+     Blue is interactive and informational — links, secondary buttons.  */
+  --navy:#0D2442;   /* Deep Sea Navy */
+  --red:#C8102E;    /* Signal Red    */
+  --blue:#1C6BBA;   /* Signal Blue   */
+
+  /* ── NEUTRALS ──────────────────────────────────────────────────────────
+     Ink   body copy on light backgrounds
+     Slate secondary text, captions, form labels
+     Steel borders, dividers, disabled states, placeholder text
+           — NEVER body copy, it fails AA at small sizes (3.08:1 on white)
+     Mist  section dividers, row separators, light panel fills
+     Fog   page and card backgrounds where white is too stark          */
+  --ink:#272727;
+  --slate:#55606E;
+  --steel:#8A94A0;
+  --mist:#D5DAE0;
+  --fog:#F2F4F6;
+  --white:#FFFFFF;
+
+  /* ── FUNCTIONAL ────────────────────────────────────────────────────────
+     Interface states only. Never decorative, never marketing.          */
+  --success:#1E7A46;   /* Clear Green   — form submitted */
+  --warning:#A85C00;   /* Caution Amber — warning        */
+  --error:#C8102E;     /* Signal Red doubles as error    */
+
+  /* ── CHANNEL TOKENS ────────────────────────────────────────────────────
+     Same brand colours as raw RGB channels so translucent fills and
+     focus rings can be built without introducing a new hex value.
+     Interactive darkening is done with filter:brightness() for the same
+     reason — no off-guide colour is ever invented below this block.    */
+  --navy-rgb:13 36 66;
+  --red-rgb:200 16 46;
+  --blue-rgb:28 107 186;
+  --white-rgb:255 255 255;
+  --steel-rgb:138 148 160;
+
+  /* ── TYPEFACE ──────────────────────────────────────────────────────────
+     Open Sauce Sans is the official face. It is not on Google Fonts, so
+     Open Sans loads as the guide-specified substitute (see <head>).
+     Never substitute a condensed or slab face. Never fake-bold or
+     stretch type — only the weights declared below are used.          */
+  --font:"Open Sauce Sans","Open Sans","Segoe UI",Helvetica,Arial,sans-serif;
+
+  /* ── TYPE SCALE — seven styles, no others ──────────────────────────────
+     Style    Weight  Size   Line height  Tracking
+     Display  800     72px   1.02         -0.03em
+     H1       800     48px   1.10         -0.02em
+     H2       600     32px   1.20         -0.01em
+     H3       600     24px   1.30          0
+     Body     400     16px   1.55          0
+     Small    400     13px   1.45          0.01em
+     Caption  600     12px   1.35          0.14em, uppercase
+     Sizes are re-declared (never invented) in the responsive blocks at
+     the end of this stylesheet, so every element keeps its style
+     mapping at every width.                                           */
+  --fw-display:800; --fs-display:72px; --lh-display:1.02; --ls-display:-0.03em;
+  --fw-h1:800;      --fs-h1:48px;      --lh-h1:1.10;      --ls-h1:-0.02em;
+  --fw-h2:600;      --fs-h2:32px;      --lh-h2:1.20;      --ls-h2:-0.01em;
+  --fw-h3:600;      --fs-h3:24px;      --lh-h3:1.30;      --ls-h3:0;
+  --fw-body:400;    --fs-body:16px;    --lh-body:1.55;    --ls-body:0;
+  --fw-small:400;   --fs-small:13px;   --lh-small:1.45;   --ls-small:0.01em;
+  --fw-caption:600; --fs-caption:12px; --lh-caption:1.35; --ls-caption:0.14em;
+
+  /* Semibold companion to Body and Small. It is NOT an eighth style: it
+     changes weight only, never size, line height or tracking, so an
+     element using it stays mapped to Body or Small. It exists because
+     inline <strong>, button labels and data values have to read heavier
+     than 400. 600 is a real loaded weight of Open Sans / Open Sauce —
+     nothing here is fake-bolded or stretched. */
+  --fw-strong:600;
+
+  /* ── MEASURE ───────────────────────────────────────────────────────────
+     Line length target 50–75 characters, hard ceiling 90.
+     The ch unit is the width of "0"; running text averages narrower, so
+     62ch of container renders roughly 66–72 characters.               */
+  --measure:62ch;
+  --measure-tight:52ch;
+
+  /* ── LAYOUT ────────────────────────────────────────────────────────────*/
+  --shell:1080px;          /* content column max width          */
+  --shell-narrow:900px;
+  --shell-text:820px;
+  --gutter:40px;
+  --gutter-sm:20px;
+  --nav-h:56px;
+  --radius:2px;
+  --hairline:1px;
+  --tap:44px;              /* minimum tap target                */
+
+  /* ── SPACING ───────────────────────────────────────────────────────────*/
+  --sp-1:6px;  --sp-2:10px; --sp-3:14px; --sp-4:20px;  --sp-5:28px;
+  --sp-6:36px; --sp-7:48px; --sp-8:64px; --sp-9:80px;
+
+  /* ── MOTION ────────────────────────────────────────────────────────────*/
+  --t-fast:.15s; --t-base:.2s; --t-slow:.35s;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   TYPE PRIMITIVES
+   Every rule below composes one of the seven styles. There are no
+   one-off font sizes anywhere in this stylesheet.
+   ════════════════════════════════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  background:var(--white);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:var(--fs-body);
+  font-weight:var(--fw-body);
+  line-height:var(--lh-body);
+  letter-spacing:var(--ls-body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* keyboard focus — Signal Blue is the interactive colour, switched to
+   white where the focused control sits on a navy band */
+:focus-visible{outline:calc(var(--hairline) * 2) solid var(--blue);outline-offset:2px}
+.topnav :focus-visible,
+.aw-hero :focus-visible,
+.stat-bar :focus-visible,
+.letter :focus-visible,
+.conv-left :focus-visible{outline-color:var(--white)}
+
+img{max-width:100%;height:auto;display:block}
+
+/* full-bleed band: background runs edge to edge, content stays centred
+   inside the shell without needing an extra wrapper element */
+.aw-hero,.stat-bar,.conv-wrap{
+  padding-inline:max(var(--gutter),(100% - var(--shell))/2);
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   NAV — navy band (guide: headers are Deep Sea Navy)
+   ════════════════════════════════════════════════════════════════════════ */
 .topnav{
   position:fixed;top:0;left:0;right:0;z-index:200;
-  background:var(--black);border-bottom:2px solid var(--blue);
-  height:56px;display:flex;align-items:center;padding:0 32px;
+  background:var(--navy);
+  border-bottom:var(--hairline) solid rgb(var(--white-rgb) / .14);
+  height:var(--nav-h);display:flex;align-items:center;padding:0 var(--gutter);
 }
-.nav-logo{font-size:17px;font-weight:700;color:var(--white);letter-spacing:.5px;margin-right:auto}
-.nav-logo span{color:var(--blue)}
-.progress-wrap{display:flex;align-items:center;gap:14px}
-.prog-bar{width:140px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
-.prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:2px;transition:width .5s ease;width:33%}
-.prog-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+/* ────────────────────────────────────────────────────────────────────────
+   LOGO — TEXT LOCKUP, NOT THE BRAND ARTWORK.
+   There is no logo file in this repository, so nothing here is the real
+   Mr. Restore lockup and no wordmark has been redrawn or retyped.
 
-/* ── PANELS ── */
-.panel{display:none;min-height:100vh;padding-top:56px}
+   >>> WHEN MARKETING SUPPLIES THE LOGO ASSET <<<
+   Replace the .nav-logo <div> in the markup with:
+       <img class="nav-logo-img" src="mr-restore-advantage-lockup.svg"
+            alt="Mr. Restore Advantage"/>
+   and delete the .nav-logo rules below. The .nav-logo-img rule already
+   enforces the brand-guide constraints:
+     · minimum 120px wide on screen for the primary lockup
+     · clear space of at least 1 M (the cap height of the wordmark's "M"
+       at the size used) on all four sides — nothing enters that zone:
+       no text, no rules, no borders, no other element
+     · approved backgrounds are Navy, Ink, White, Fog and Mist. Red is
+       NOT approved, so the lockup must never sit on a red field.
+     · no recolouring, cropping, rotation, shadow, glow, outline,
+       opacity or stretching
+   ──────────────────────────────────────────────────────────────────────── */
+.nav-logo{
+  font-size:var(--fs-caption);font-weight:var(--fw-caption);
+  line-height:var(--lh-caption);letter-spacing:var(--ls-caption);
+  text-transform:uppercase;
+  color:var(--white);margin-right:auto;
+}
+.nav-logo span{color:var(--mist)}          /* white on navy 15.58:1 / Mist 11.08:1 */
+
+/* placeholder-ready rule for the real lockup — see the comment above */
+.nav-logo-img{
+  min-width:120px;width:120px;height:auto;
+  /* 1 M clear space. --logo-m is the cap height of the "M" at the width
+     used; keep it in step with the asset if the width changes. */
+  --logo-m:14px;
+  margin:var(--logo-m);
+  border:0;box-shadow:none;filter:none;opacity:1;
+}
+
+.nav-links{display:flex;align-items:center;gap:var(--sp-5);margin-right:var(--sp-5)}
+.nav-links a{
+  font-size:var(--fs-small);line-height:var(--lh-small);
+  letter-spacing:var(--ls-small);font-weight:var(--fw-small);
+  color:var(--mist);text-decoration:none;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:var(--tap);min-width:var(--tap);
+  transition:color var(--t-base);
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--white)}
+
+/* Emergency phone. The guide permits Signal Red for the phone number,
+   but Red on Navy measures 2.65:1 and is explicitly prohibited, so on
+   this navy band the number is white (15.58:1). The red treatment of the
+   number appears where it sits on light: the submit-failure call button
+   and the confirmation panel. */
+.nav-phone{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  color:var(--white);text-decoration:none;
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  min-height:var(--tap);padding:var(--sp-2) var(--sp-1);
+  margin-right:var(--sp-3);transition:color var(--t-base);
+}
+.nav-phone svg{width:var(--fs-h3);height:var(--fs-h3);stroke:var(--mist);flex-shrink:0}
+.nav-phone:hover{color:var(--mist)}
+
+/* Primary CTA. Red fill is a permitted accent use. The fill itself only
+   reaches 2.65:1 against navy, so a Mist hairline carries the component
+   boundary at 11.08:1 while the white label sits on red at 5.88:1. */
+a.nav-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--red);color:var(--white);text-decoration:none;
+  border:var(--hairline) solid var(--mist);
+  font-family:var(--font);
+  font-size:var(--fs-small);font-weight:var(--fw-strong);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  padding:var(--sp-2) var(--sp-4);min-height:var(--tap);
+  white-space:nowrap;border-radius:var(--radius);
+  transition:filter var(--t-base);
+}
+a.nav-cta:hover{filter:brightness(.9)}
+
+.scroll-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgb(var(--white-rgb) / .16)}
+.scroll-prog .prog-fill{width:0;height:100%;background:var(--red);transition:width .08s linear}
+
+/* ════════════════════════════════════════════════════════════════════════
+   PANELS
+   ════════════════════════════════════════════════════════════════════════ */
+.panel{display:none;min-height:100vh;padding-top:var(--nav-h);background:var(--white)}
 .panel.active{display:block}
+.anchor{scroll-margin-top:calc(var(--nav-h) + var(--sp-5))}
 
-/* ══════════════════════════════════════
-   PANEL 1 — AWARENESS
-══════════════════════════════════════ */
-#panel-1{background:linear-gradient(170deg,var(--navy2) 0%,var(--navy) 60%,#0a1e36 100%)}
-
+/* ════════════════════════════════════════════════════════════════════════
+   HERO — NAVY BAND 1 of 3
+   ════════════════════════════════════════════════════════════════════════ */
 .aw-hero{
-  max-width:1060px;margin:0 auto;padding:80px 40px 64px;
-  display:grid;grid-template-columns:1fr 400px;gap:72px;align-items:center;
+  background:var(--navy);color:var(--white);
+  padding-block:var(--sp-9) var(--sp-7);
+  display:grid;grid-template-columns:1fr;gap:0;
 }
+.aw-hero.solo{padding-bottom:var(--sp-6)}
+
+/* Eyebrow. Sentence case, not all caps: the geography makes this nine
+   words and the guide caps all-caps labels at four. */
 .eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  font-size:11px;letter-spacing:3px;text-transform:uppercase;
-  color:var(--blue);margin-bottom:24px;
+  display:flex;align-items:center;gap:var(--sp-2);
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--mist);margin-bottom:var(--sp-5);
 }
-.eyebrow::before{content:'';width:24px;height:2px;background:var(--blue)}
+.eyebrow::before{content:'';width:var(--sp-5);height:var(--hairline);background:var(--mist);flex-shrink:0}
 
+/* Display style. On a navy band the accent is a light neutral, never
+   Signal Red — red on navy is 2.65:1 and prohibited. Base Mist 11.08:1,
+   accent White 15.58:1, so the accent is the brighter of the two. */
 .aw-hero h1{
-  font-size:clamp(40px,5vw,70px);font-weight:700;
-  line-height:1.02;letter-spacing:-1px;margin-bottom:24px;
+  font-size:var(--fs-display);font-weight:var(--fw-display);
+  line-height:var(--lh-display);letter-spacing:var(--ls-display);
+  color:var(--mist);margin-bottom:var(--sp-5);max-width:var(--measure-tight);
 }
-.aw-hero h1 .accent{color:var(--red);display:block}
+.aw-hero h1 .accent{color:var(--white);display:block}
 
-.lead{font-size:17px;color:var(--off);line-height:1.8;margin-bottom:36px;max-width:540px}
-.lead strong{color:var(--white);font-weight:700}
-
-/* CREDIT BARS */
-.credit-bars{margin-bottom:40px}
-.cb-row{margin-bottom:18px}
-.cb-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
-.cb-label strong{color:var(--blue)}
-.cb-track{height:6px;background:rgba(56,40,235,.15);border-radius:3px;overflow:hidden}
-.cb-fill{height:100%;border-radius:3px;animation:grow .8s ease-out forwards}
-@keyframes grow{from{width:0}}
-.cb-fill.blue{background:var(--blue)}
-.cb-fill.red{background:linear-gradient(90deg,var(--red),#ff7070)}
-
-/* truth pills */
-.truth-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
-.pill{
-  padding:8px 16px;border:1px solid rgba(255,255,255,.1);
-  font-size:12px;color:var(--off);letter-spacing:.5px;
-  border-radius:2px;
+.lead{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--mist);margin-bottom:var(--sp-6);max-width:var(--measure);
 }
-.pill.blue-pill{border-color:rgba(56,40,235,.5);color:var(--off);background:rgba(56,40,235,.08)}
+.aw-hero.solo .lead{max-width:var(--measure)}
+.lead strong{color:var(--white);font-weight:var(--fw-strong)}
 
+.btn-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+
+/* Primary CTA on navy — same red fill / Mist boundary logic as the nav. */
 .btn-blue{
-  display:inline-flex;align-items:center;gap:10px;
-  background:var(--blue);color:var(--white);
-  font-family:var(--font);font-weight:700;font-size:16px;
-  letter-spacing:.5px;padding:16px 36px;border:none;cursor:pointer;
-  text-transform:uppercase;transition:background .2s,transform .15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  background:var(--red);color:var(--white);
+  border:var(--hairline) solid var(--mist);border-radius:var(--radius);
+  font-family:var(--font);
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  padding:var(--sp-3) var(--sp-6);min-height:var(--tap);
+  cursor:pointer;transition:filter var(--t-base),transform var(--t-fast);
 }
-.btn-blue:hover{background:var(--blue2);transform:translateY(-2px)}
+.btn-blue:hover{filter:brightness(.9);transform:translateY(-2px)}
+
+/* Secondary on navy — Mist border 11.08:1, Mist label 11.08:1 */
 .btn-outline{
-  display:inline-flex;align-items:center;gap:8px;
-  background:transparent;color:var(--off);
-  font-family:var(--font);font-size:13px;padding:14px 22px;
-  border:1px solid rgba(255,255,255,.15);cursor:pointer;
-  text-transform:uppercase;letter-spacing:.5px;transition:all .2s;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  background:transparent;color:var(--mist);
+  border:var(--hairline) solid var(--steel);border-radius:var(--radius);
+  font-family:var(--font);
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  padding:var(--sp-3) var(--sp-4);min-height:var(--tap);
+  cursor:pointer;transition:border-color var(--t-base),color var(--t-base);
 }
 .btn-outline:hover{border-color:var(--white);color:var(--white)}
-.btn-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 
-/* right side card */
-.diff-card{background:var(--black);border:1px solid rgba(255,255,255,.07);overflow:hidden}
-.dc-head{background:var(--blue);padding:16px 24px}
-.dc-head p{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
-.dc-body{padding:28px 24px}
-.dc-row{
-  display:flex;gap:14px;align-items:flex-start;
-  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);
-}
-.dc-row:last-child{border-bottom:none}
-.dc-icon{display:flex;align-items:flex-start;flex-shrink:0}
-.dc-icon svg{stroke:var(--off)}
-.dc-title{font-size:14px;font-weight:700;margin-bottom:4px}
-.dc-body-text{font-size:12px;color:var(--muted);line-height:1.65}
-.dc-cta{
-  display:block;width:100%;padding:14px;
-  background:var(--red);color:var(--white);border:none;
-  font-family:var(--font);font-weight:700;font-size:14px;
-  cursor:pointer;text-transform:uppercase;letter-spacing:.5px;
-  transition:background .2s;
-}
-.dc-cta:hover{background:var(--red2)}
+a.btn-blue,a.btn-outline,a.plan-btn{text-decoration:none}
 
-/* WHY DIFFERENT section */
-.why-diff{background:var(--black);padding:72px 40px}
-.why-inner{max-width:1060px;margin:0 auto}
-.section-tag{
-  font-size:11px;letter-spacing:3px;text-transform:uppercase;
-  color:var(--red);margin-bottom:16px;
-  display:flex;align-items:center;gap:12px;
+/* stat bar — continues the same navy band */
+.stat-bar{
+  background:var(--navy);
+  padding-block:0 var(--sp-9);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3);
 }
-.section-tag::after{content:'';width:40px;height:1px;background:var(--red);opacity:.5}
-.why-diff h2{font-size:clamp(28px,3.5vw,46px);font-weight:700;letter-spacing:-0.5px;margin-bottom:14px}
-.why-diff h2 em{color:var(--red);font-style:normal}
-.why-diff .sub{font-size:15px;color:var(--off);line-height:1.8;max-width:620px;margin-bottom:52px}
-
-.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.06)}
-.why-card{background:var(--black);padding:36px 32px;border-bottom:3px solid transparent;transition:border-color .2s,background .2s}
-.why-card:hover{background:rgba(56,40,235,.06);border-bottom-color:var(--blue)}
-.wc-icon{margin-bottom:14px;display:block}
-.wc-icon svg{stroke:var(--blue)}
-.why-card h3{font-size:17px;font-weight:700;margin-bottom:10px}
-.why-card p{font-size:13px;color:var(--muted);line-height:1.7}
-.why-card .tag-note{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:11px;color:var(--blue);margin-top:12px;
-  padding:5px 12px;background:rgba(56,40,235,.08);
-  border:1px solid rgba(56,40,235,.2);
+.stat{
+  background:rgb(var(--white-rgb) / .05);
+  border:var(--hairline) solid rgb(var(--white-rgb) / .16);
+  border-top:3px solid var(--mist);
+  padding:var(--sp-5) var(--sp-4);border-radius:var(--radius);
+}
+.stat .sv{
+  display:block;
+  font-size:var(--fs-h1);font-weight:var(--fw-h1);
+  line-height:var(--lh-h1);letter-spacing:var(--ls-h1);
+  color:var(--white);margin-bottom:var(--sp-2);
+}
+/* variant hooks kept from the markup; on navy the emphasis is carried by
+   the light-neutral rule, never by Signal Red */
+.stat.is-red{border-top-color:var(--white)}
+.stat.is-red .sv{color:var(--white)}
+.stat.is-blue{border-top-color:var(--mist)}
+.stat.is-blue .sv{color:var(--white)}
+.stat .sl{
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--mist);
 }
 
-/* PROOF */
-.proof{background:var(--navy3);padding:72px 40px}
-.proof-inner{max-width:1060px;margin:0 auto}
-.proof-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
-.proof-header h2{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-0.5px}
-.stars{color:#f5c842;font-size:18px;letter-spacing:2px}
+/* ════════════════════════════════════════════════════════════════════════
+   SHARED LIGHT-SECTION TYPE
+   Navy headlines on light, Signal Red accents (5.88:1 on white,
+   5.34:1 on Fog), Ink body copy, Slate secondary.
+   ════════════════════════════════════════════════════════════════════════ */
+.section-tag,.sc-tag,.conv-left .tag,.next-label,.price-lead,.sc-label,.ph-text,.dc-head p{
+  font-size:var(--fs-caption);font-weight:var(--fw-caption);
+  line-height:var(--lh-caption);letter-spacing:var(--ls-caption);
+  text-transform:uppercase;
+}
+.section-tag,.sc-tag{
+  color:var(--slate);margin-bottom:var(--sp-3);
+  display:flex;align-items:center;gap:var(--sp-2);
+}
+.section-tag::after{content:'';width:var(--sp-6);height:var(--hairline);background:var(--mist)}
 
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px}
-.rv{background:var(--black);border:1px solid rgba(255,255,255,.06);padding:28px 24px}
-.rv-stars{color:#f5c842;font-size:13px;margin-bottom:12px}
-.rv-text{font-size:13px;color:var(--off);line-height:1.75;margin-bottom:16px;font-style:italic}
-.rv-attr{display:flex;align-items:center;gap:10px}
-.av{width:34px;height:34px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
-.rv-name{font-size:12px;font-weight:700}
-.rv-role{font-size:11px;color:var(--muted)}
+.why-diff h2,.section-center h2,.video-section h2,.cb-header h2,
+.faq-hdr h2,.proof-header h2,.plans-header h3{
+  font-size:var(--fs-h1);font-weight:var(--fw-h1);
+  line-height:var(--lh-h1);letter-spacing:var(--ls-h1);
+  color:var(--navy);margin-bottom:var(--sp-3);max-width:var(--measure-tight);
+}
+.why-diff h2 em,.section-center h2 em,.video-section h2 em,
+.cb-header h2 em,.plans-header h3 em{color:var(--red);font-style:normal}
 
-/* ── VIDEO SECTION ── */
-.video-section{background:var(--black2);padding:72px 40px;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
-.video-inner{max-width:900px;margin:0 auto}
-.video-eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:16px;justify-content:center}
-.video-eyebrow::before,.video-eyebrow::after{content:'';flex:1;max-width:60px;height:1px;background:var(--blue);opacity:.4}
-.video-section h2{font-size:clamp(26px,3.5vw,42px);font-weight:700;letter-spacing:-0.5px;text-align:center;margin-bottom:10px}
-.video-section h2 em{color:var(--red);font-style:normal}
-.video-section .vsub{font-size:15px;color:var(--muted);line-height:1.75;text-align:center;max-width:600px;margin:0 auto 36px}
-.video-wrap{position:relative;background:var(--navy2);border:1px solid rgba(56,40,235,.2);overflow:hidden}
-.video-wrap video{display:block;width:100%;height:auto}
-.video-caption{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding:14px 20px;display:flex;align-items:center;gap:12px}
-.vc-badge{background:var(--blue);color:var(--white);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;flex-shrink:0}
-.vc-text{font-size:13px;color:var(--muted)}
-.vc-text strong{color:var(--white)}
-/* ── CREDIT BENEFITS ── */
-.credit-benefits{background:var(--black);padding:80px 40px;border-top:1px solid rgba(255,255,255,.05)}
-.cb-inner{max-width:1040px;margin:0 auto}
-.cb-header{margin-bottom:48px}
-.cb-header h2{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-0.5px;margin-bottom:14px;line-height:1.08}
-.cb-header h2 em{color:var(--red);font-style:normal}
-.cb-header p{font-size:16px;color:var(--off);line-height:1.8;max-width:640px}
-.cb-blocks{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(255,255,255,.06)}
-.cb-block{background:var(--navy2);padding:48px 40px;border-bottom:4px solid transparent;transition:border-color .2s,background .2s}
-.cb-block:hover{background:var(--navy3);border-bottom-color:var(--blue)}
-.cb-block-icon{margin-bottom:20px;display:flex;gap:4px;align-items:center}
-.cb-block h3{font-size:22px;font-weight:700;margin-bottom:14px;letter-spacing:-0.25px;line-height:1.2}
-.cb-block h3 em{color:var(--red);font-style:normal}
-.cb-block p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:22px}
-.cb-scenario{background:var(--black);border:1px solid rgba(56,40,235,.25);padding:20px 22px}
-.cb-scenario .sc-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;font-weight:700}
-.cb-scenario-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}
-.cb-scenario-row:last-of-type{border-bottom:none}
-.cb-scenario-row .sr-label{color:var(--muted)}
-.cb-scenario-row .sr-val{font-weight:700;color:var(--white)}
-.cb-scenario-row .sr-val.green{color:#4ade80}
-.cb-scenario-row .sr-val.red{color:var(--red)}
-.cb-scenario-total{margin-top:14px;padding-top:14px;border-top:2px solid var(--blue);display:flex;justify-content:space-between;align-items:center}
-.cb-scenario-total .st-label{font-size:13px;font-weight:700;color:var(--white)}
-.cb-scenario-total .st-val{font-size:28px;font-weight:700;color:#4ade80}
-.cb-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.65;font-style:italic}
-.tape{background:var(--blue);padding:10px 0;overflow:hidden;white-space:nowrap}
-.tape-inner{display:inline-block;animation:scroll 22s linear infinite;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.why-diff .sub,.section-center p,.cb-header p{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);
+}
+.why-diff .sub{margin-bottom:var(--sp-7)}
 
-/* ══════════════════════════════════════
-   PANEL 2 — CONSIDERATION
-══════════════════════════════════════ */
-#panel-2{background:var(--navy)}
+/* ════════════════════════════════════════════════════════════════════════
+   SECTION 3 — DOWNTIME LADDER  (white page, Fog card)
+   ════════════════════════════════════════════════════════════════════════ */
+.calc-section{
+  max-width:var(--shell-narrow);margin:0 auto;
+  padding:var(--sp-9) var(--gutter) var(--sp-8);
+}
+.section-center{text-align:center;margin-bottom:var(--sp-7)}
+.section-center h2,.section-center p{margin-left:auto;margin-right:auto}
+.section-center h2{max-width:var(--measure-tight)}
+.section-center p{margin-top:var(--sp-3)}
+.sc-tag{justify-content:center;margin-bottom:var(--sp-3)}
+.sc-tag::after{display:none}
 
-.calc-section{max-width:900px;margin:0 auto;padding:80px 40px 60px}
-.section-center{text-align:center;margin-bottom:48px}
-.sc-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
-.section-center h2{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-0.5px;margin-bottom:14px}
-.section-center h2 em{color:var(--red);font-style:normal}
-.section-center p{font-size:15px;color:var(--off);line-height:1.75;max-width:560px;margin:0 auto}
+.calc-card{
+  background:var(--fog);
+  border:var(--hairline) solid var(--mist);border-radius:var(--radius);
+  padding:var(--sp-6);
+}
+.calc-card h3{
+  font-size:var(--fs-h3);font-weight:var(--fw-h3);
+  line-height:var(--lh-h3);letter-spacing:var(--ls-h3);
+  color:var(--navy);margin-bottom:var(--sp-1);
+}
 
-.calc-card{background:var(--black);border:1px solid rgba(255,255,255,.08);padding:40px 36px}
-.calc-card h3{font-size:22px;font-weight:700;margin-bottom:6px}
-.calc-subtitle{font-size:13px;color:var(--muted);margin-bottom:32px}
-
-.tab-row{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:32px;border:1px solid rgba(255,255,255,.08)}
+/* five-up property selector — tabs are white on Fog, active tab is navy */
+.tab-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin-bottom:var(--sp-6);gap:var(--hairline);
+  background:var(--mist);border:var(--hairline) solid var(--mist);
+  border-radius:var(--radius);overflow:hidden;
+}
+.tab-row.five{grid-template-columns:repeat(5,1fr)}
 .tab{
-  padding:18px 12px;text-align:center;cursor:pointer;
-  border-right:1px solid rgba(255,255,255,.08);
-  font-size:13px;color:var(--muted);transition:all .2s;
+  background:var(--white);
+  padding:var(--sp-4) var(--sp-2);text-align:center;cursor:pointer;
+  min-height:var(--tap);display:flex;flex-direction:column;justify-content:center;
+  transition:background var(--t-base),color var(--t-base);
 }
-.tab:last-child{border-right:none}
-.tab:hover{background:rgba(56,40,235,.08)}
-.tab.active{background:var(--blue);color:var(--white)}
-.tab .tp{font-family:var(--font);font-size:24px;font-weight:700;display:block;margin-bottom:4px}
-.tab .tn{font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.tab:hover{background:var(--fog)}
+.tab.active{background:var(--navy)}
+.tab .tp{
+  display:block;
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--navy);margin-bottom:var(--sp-1);
+}
+.tab .tn{
+  display:block;
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--slate);
+}
+.tab.active .tp{color:var(--white)}
+.tab.active .tn{color:var(--mist)}
 
-.timeline-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:28px}
-.tl-item{background:var(--navy2);padding:20px 14px;text-align:center;border:1px solid rgba(255,255,255,.05)}
-.tl-mo{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.tl-amt{font-size:28px;font-weight:700;color:var(--blue);display:block;line-height:1;margin-bottom:5px}
-.tl-lbl{font-size:11px;color:var(--muted)}
+.prop-pane{display:none}
+.prop-pane.active{display:block}
+.prop-quote{
+  background:var(--white);
+  border:var(--hairline) solid var(--mist);
+  border-left:3px solid var(--blue);border-radius:var(--radius);
+  padding:var(--sp-5);
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);
+}
+.prop-quote strong{color:var(--navy);font-weight:var(--fw-strong)}
+.selector-close{
+  margin-top:var(--sp-5);padding-top:var(--sp-4);
+  border-top:var(--hairline) solid var(--mist);
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--slate);text-align:center;font-style:italic;
+  max-width:var(--measure);margin-left:auto;margin-right:auto;
+}
 
-.calc-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06)}
-.cf{background:rgba(56,40,235,.08);border:1px solid rgba(56,40,235,.2);padding:18px}
-.cf .fl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
-.cf .fv{font-size:24px;font-weight:700;color:var(--white)}
-.cf .fn{font-size:12px;color:var(--muted);margin-top:4px}
+/* ════════════════════════════════════════════════════════════════════════
+   SECTION 4 — VIDEO  (Fog section, white card, Mist placeholder panel)
+   ════════════════════════════════════════════════════════════════════════ */
+.video-section{
+  background:var(--fog);padding:var(--sp-9) var(--gutter);
+  border-top:var(--hairline) solid var(--mist);
+  border-bottom:var(--hairline) solid var(--mist);
+}
+.video-inner{max-width:var(--shell-text);margin:0 auto}
+.video-section h2{text-align:center;margin-left:auto;margin-right:auto}
+.video-wrap{
+  position:relative;background:var(--white);
+  border:var(--hairline) solid var(--mist);border-radius:var(--radius);
+  overflow:hidden;
+}
+.video-wrap video{display:block;width:100%;height:auto}
+.video-ph{
+  width:100%;min-height:260px;aspect-ratio:16/9;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:var(--sp-4);background:var(--mist);
+}
+.video-ph .ph-mark{
+  width:66px;height:66px;border-radius:50%;
+  border:var(--hairline) solid var(--slate);
+  background:var(--fog);
+  display:flex;align-items:center;justify-content:center;
+}
+.video-ph .ph-mark::after{
+  content:'';width:0;height:0;margin-left:var(--sp-1);
+  border-left:16px solid var(--slate);
+  border-top:10px solid transparent;border-bottom:10px solid transparent;
+}
+.video-ph .ph-text{color:var(--slate);text-align:center;padding:0 var(--sp-5)}
+.video-caption{
+  background:var(--white);border-top:var(--hairline) solid var(--mist);
+  padding:var(--sp-3) var(--sp-4);display:flex;align-items:center;gap:var(--sp-3);
+}
+.vc-text{
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--slate);
+}
+.vc-text strong{color:var(--navy);font-weight:var(--fw-strong)}
 
-/* plans */
-.plans-section{padding:0 40px 60px;max-width:1060px;margin:0 auto}
-.plans-header{text-align:center;margin-bottom:36px}
-.plans-header h3{font-size:clamp(24px,3vw,38px);font-weight:700;letter-spacing:-0.5px;margin-bottom:8px}
-.plans-header h3 em{color:var(--red);font-style:normal}
-.plans-header p{font-size:14px;color:var(--muted)}
+/* ════════════════════════════════════════════════════════════════════════
+   SECTION 5 — FOUNDER LETTER — NAVY BAND 2 of 3
+   ════════════════════════════════════════════════════════════════════════ */
+.letter{background:var(--navy);padding:var(--sp-9) var(--gutter);color:var(--white)}
+.letter-inner{max-width:var(--shell-text);margin:0 auto}
+.letter .section-tag{color:var(--mist)}
+.letter .section-tag::after{background:var(--steel)}
+.letter-grid{display:grid;grid-template-columns:200px 1fr;gap:var(--sp-7);align-items:start;margin-top:var(--sp-6)}
 
-.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+/* Clint's portrait. No recolour, crop-to-frame only via object-fit,
+   no shadow, glow, outline or opacity. */
+img.letter-ph{
+  width:200px;height:200px;object-fit:cover;object-position:center top;
+  background:none;border:0;border-radius:var(--radius);
+}
+.letter-ph{
+  width:200px;height:200px;background:rgb(var(--white-rgb) / .06);
+  border:var(--hairline) solid var(--steel);border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:center;
+}
+.letter-ph span{
+  font-size:var(--fs-h1);font-weight:var(--fw-h1);
+  line-height:var(--lh-h1);letter-spacing:var(--ls-h1);
+  color:var(--mist);
+}
+.letter-name{
+  margin-top:var(--sp-3);
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);color:var(--white);
+}
+.letter-title{
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--mist);margin-top:var(--sp-1);
+}
+.letter-body{border-left:3px solid var(--mist);padding-left:var(--sp-5)}
+.letter-body p{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--mist);margin-bottom:var(--sp-4);max-width:var(--measure);
+}
+.letter-body p:last-of-type{margin-bottom:0}
+.letter-sig{
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--white);margin-top:var(--sp-5);
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   SECTION 6 — WHAT WE INSPECT  (white page, Fog cards)
+   ════════════════════════════════════════════════════════════════════════ */
+.why-diff{background:var(--white);padding:var(--sp-9) var(--gutter)}
+.why-inner{max-width:var(--shell);margin:0 auto}
+.why-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:var(--hairline);background:var(--mist);
+  border:var(--hairline) solid var(--mist);border-radius:var(--radius);
+  overflow:hidden;
+}
+.why-card{
+  background:var(--fog);padding:var(--sp-6) var(--sp-5);
+  border-bottom:3px solid transparent;
+  transition:border-color var(--t-base),background var(--t-base);
+}
+.why-card:hover{background:var(--white);border-bottom-color:var(--blue)}
+.wc-icon{margin-bottom:var(--sp-3);display:block;color:var(--blue)}
+.wc-icon svg{stroke:currentColor}
+.why-grid.pillars .wc-icon svg{width:32px;height:32px}
+.why-card h3{
+  font-size:var(--fs-h3);font-weight:var(--fw-h3);
+  line-height:var(--lh-h3);letter-spacing:var(--ls-h3);
+  color:var(--navy);margin-bottom:var(--sp-2);
+}
+.why-card p{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);
+}
+.why-card p em{color:var(--navy);font-style:italic}
+
+/* "also included every visit" card */
+.diff-card{
+  background:var(--fog);border:var(--hairline) solid var(--mist);
+  border-radius:var(--radius);overflow:hidden;
+}
+.diff-card.wide{margin-top:var(--sp-6)}
+.dc-head{background:var(--navy);padding:var(--sp-3) var(--sp-5)}
+.dc-head p{color:var(--white)}
+.dc-body{padding:var(--sp-5)}
+.diff-card.wide .dc-body{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--sp-5);padding:var(--sp-4) var(--sp-5)}
+.dc-row{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3) 0}
+.diff-card.wide .dc-row{border-bottom:none}
+.dc-icon{display:flex;align-items:flex-start;flex-shrink:0;color:var(--slate)}
+.dc-icon svg{stroke:currentColor;width:var(--fs-h3);height:var(--fs-h3)}
+.dc-title{
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--navy);max-width:var(--measure);
+}
+
+.callout{
+  margin-top:var(--sp-5);background:var(--fog);
+  border:var(--hairline) solid var(--mist);
+  border-left:3px solid var(--blue);border-radius:var(--radius);
+  padding:var(--sp-5);
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);
+}
+.callout strong{color:var(--navy);font-weight:var(--fw-strong)}
+
+/* ════════════════════════════════════════════════════════════════════════
+   SECTION 7 — THE CREDIT  (Fog section, white cards)
+   ════════════════════════════════════════════════════════════════════════ */
+.credit-benefits{
+  background:var(--fog);padding:var(--sp-9) var(--gutter);
+  border-top:var(--hairline) solid var(--mist);
+}
+.cb-inner{max-width:var(--shell);margin:0 auto}
+.cb-header{margin-bottom:var(--sp-7)}
+.cb-header p{margin-top:var(--sp-3)}
+
+.cb-scenario{
+  background:var(--white);border:var(--hairline) solid var(--mist);
+  border-radius:var(--radius);padding:var(--sp-4);
+}
+.cb-scenario.wide{margin:0 0 var(--sp-7)}
+.sc-label{color:var(--slate);margin-bottom:var(--sp-3)}
+.cb-scenario-row{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  padding:var(--sp-1) 0;border-bottom:var(--hairline) solid var(--mist);
+}
+.cb-scenario-row:last-of-type{border-bottom:none}
+.cb-scenario-row .sr-label{color:var(--slate);flex:1}
+/* Data values stay Navy. The functional palette (Clear Green, Caution
+   Amber, Signal Red) is reserved for interface states — it is never
+   used decoratively or in marketing, so the credit figures below do
+   not borrow the success colour. */
+.cb-scenario-row .sr-val{font-weight:var(--fw-strong);color:var(--navy)}
+.cb-scenario-row .sr-val.green,
+.cb-scenario-row .sr-val.red{color:var(--navy)}
+.cb-scenario-total{
+  margin-top:var(--sp-3);padding-top:var(--sp-3);gap:var(--sp-3);
+  border-top:calc(var(--hairline) * 2) solid var(--navy);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cb-scenario-total .st-label{
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);color:var(--navy);
+}
+.cb-scenario-total .st-val{
+  font-size:var(--fs-h3);font-weight:var(--fw-h3);
+  line-height:var(--lh-h3);letter-spacing:var(--ls-h3);color:var(--navy);
+}
+.cb-scenario-total .st-val.txt{text-align:right}
+
+.cb-blocks{
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--hairline);
+  background:var(--mist);border:var(--hairline) solid var(--mist);
+  border-radius:var(--radius);overflow:hidden;
+}
+.cb-block{
+  background:var(--white);padding:var(--sp-7) var(--sp-6);
+  border-bottom:4px solid transparent;
+  transition:border-color var(--t-base),background var(--t-base);
+}
+.cb-block:hover{background:var(--fog);border-bottom-color:var(--blue)}
+.cb-block-icon{margin-bottom:var(--sp-4);display:flex;gap:var(--sp-1);align-items:center;color:var(--blue)}
+.cb-block-icon svg{stroke:currentColor}
+.cb-block-icon svg:nth-child(2){color:var(--steel)}
+.cb-block-icon svg:nth-child(3){color:var(--navy)}
+.cb-block h3{
+  font-size:var(--fs-h3);font-weight:var(--fw-h3);
+  line-height:var(--lh-h3);letter-spacing:var(--ls-h3);
+  color:var(--navy);margin-bottom:var(--sp-3);max-width:var(--measure);
+}
+.cb-block p{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);
+}
+
+.not-insurance{
+  margin-top:var(--sp-5);background:var(--white);
+  border:var(--hairline) solid var(--mist);
+  border-left:3px solid var(--red);border-radius:var(--radius);
+  padding:var(--sp-5);
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);
+}
+.not-insurance strong{color:var(--red);font-weight:var(--fw-strong)}
+
+/* ════════════════════════════════════════════════════════════════════════
+   SECTION 8 — THE PROGRAM  (white page, Fog card)
+   ════════════════════════════════════════════════════════════════════════ */
+.plans-section{padding:var(--sp-9) var(--gutter) var(--sp-8);max-width:var(--shell);margin:0 auto}
+.plans-header{text-align:center;margin-bottom:var(--sp-6)}
+.plans-header h3{margin-left:auto;margin-right:auto}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
+.plans-grid.single{grid-template-columns:minmax(0,580px);justify-content:center}
 .plan{
-  background:var(--black2);border:1px solid rgba(255,255,255,.07);
-  padding:36px 26px;cursor:pointer;transition:border-color .2s,transform .2s;position:relative;
+  background:var(--fog);
+  border:var(--hairline) solid var(--mist);border-radius:var(--radius);
+  padding:var(--sp-7) var(--sp-6);position:relative;
+  transition:border-color var(--t-base),transform var(--t-base);
 }
-.plan:hover{border-color:rgba(56,40,235,.5);transform:translateY(-4px)}
-.plan.featured{border-color:var(--blue);background:linear-gradient(170deg,rgba(56,40,235,.07) 0%,var(--black2) 60%)}
-.plan-badge{
-  position:absolute;top:-1px;left:-1px;right:-1px;
-  background:var(--blue);color:var(--white);
-  text-align:center;font-size:10px;font-weight:700;
-  letter-spacing:2px;text-transform:uppercase;padding:7px;
+.plan.featured{border-color:var(--navy);border-top:3px solid var(--navy)}
+.plans-grid.single .plan{cursor:default}
+.plans-grid.single .plan:hover{transform:none;border-color:var(--navy)}
+.price-lead{color:var(--slate);margin-bottom:var(--sp-2)}
+.plan-price{
+  font-size:var(--fs-h1);font-weight:var(--fw-h1);
+  line-height:var(--lh-h1);letter-spacing:var(--ls-h1);
+  color:var(--navy);margin-bottom:var(--sp-1);
 }
-.plan-name{font-size:26px;font-weight:700;margin-bottom:4px}
-.plan.featured .plan-name{margin-top:22px}
-.plan-tag{font-size:12px;color:var(--muted);margin-bottom:22px}
-.plan-price{font-size:50px;font-weight:700;line-height:1;margin-bottom:4px}
-.plan-price sup{font-size:22px;vertical-align:super;color:var(--red)}
-.plan-mo{font-size:13px;color:var(--muted);margin-bottom:18px}
-.plan-credit{
-  background:rgba(56,40,235,.1);border-left:2px solid var(--blue);
-  padding:11px 13px;font-size:12px;color:var(--off);line-height:1.5;margin-bottom:18px;
+.plan-price sup{font-size:var(--fs-h3);vertical-align:super;color:var(--red)}
+.plan-price .per{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  letter-spacing:var(--ls-body);color:var(--slate);
 }
-.plan-credit strong{color:var(--off)}
-.plan-features{list-style:none;margin-bottom:24px}
+.plan-terms{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--slate);margin-bottom:var(--sp-5);
+}
+.plan-features{list-style:none;margin-bottom:var(--sp-5)}
 .plan-features li{
-  display:flex;align-items:flex-start;gap:9px;
-  font-size:13px;color:var(--muted);padding:6px 0;
-  border-bottom:1px solid rgba(255,255,255,.04);line-height:1.5;
+  display:flex;align-items:flex-start;gap:var(--sp-2);
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);padding:var(--sp-1) 0;
+  border-bottom:var(--hairline) solid var(--mist);
 }
 .plan-features li:last-child{border-bottom:none}
-.plan-features li::before{content:'◆';color:var(--blue);font-size:8px;margin-top:4px;flex-shrink:0}
+.plan-features li::before{content:'◆';color:var(--blue);font-size:var(--fs-caption);margin-top:var(--sp-1);flex-shrink:0}
+.plan-foot{
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--slate);max-width:var(--measure);
+}
+.plan-multi{
+  margin-top:var(--sp-4);background:var(--white);
+  border:var(--hairline) solid var(--mist);
+  border-left:calc(var(--hairline) * 2) solid var(--blue);border-radius:var(--radius);
+  padding:var(--sp-3);
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--ink);max-width:var(--measure);
+}
+/* Primary CTA on a light card: red fill reaches 5.88:1 against white and
+   5.34:1 against Fog, so the fill carries its own boundary and no
+   hairline is needed. */
 .plan-btn{
-  width:100%;padding:14px;background:transparent;
-  border:1px solid rgba(255,255,255,.15);color:var(--white);
-  font-family:var(--font);font-weight:700;font-size:14px;
-  cursor:pointer;text-transform:uppercase;letter-spacing:.5px;transition:all .2s;
+  width:100%;background:var(--red);color:var(--white);
+  border:var(--hairline) solid var(--red);border-radius:var(--radius);
+  font-family:var(--font);
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  padding:var(--sp-3);min-height:var(--tap);cursor:pointer;
+  transition:filter var(--t-base);
 }
-.plan.featured .plan-btn{background:var(--blue);border-color:var(--blue)}
-.plan-btn:hover{background:var(--blue);border-color:var(--blue)}
+.plan-btn:hover{filter:brightness(.9)}
+a.plan-btn{display:flex;align-items:center;justify-content:center;text-align:center}
+a.plan-btn.solid{margin-top:var(--sp-5);padding:var(--sp-4)}
 
-/* HOW CREDIT WORKS */
-.credit-how{background:var(--black);padding:72px 40px}
-.ch-inner{max-width:1060px;margin:0 auto}
-.ch-inner h2{font-size:clamp(26px,3.5vw,42px);font-weight:700;letter-spacing:-0.5px;margin-bottom:12px}
-.ch-inner h2 em{color:var(--red);font-style:normal}
-.ch-inner .sub{font-size:15px;color:var(--off);line-height:1.8;max-width:620px;margin-bottom:44px}
+/* ════════════════════════════════════════════════════════════════════════
+   CREDENTIAL TAPE — thin navy rule
+   Sentence case, not all caps: the credential string runs well past the
+   four-word ceiling the guide sets for all-caps labels.
+   ════════════════════════════════════════════════════════════════════════ */
+.tape{background:var(--navy);padding:var(--sp-2) 0;overflow:hidden;white-space:nowrap}
+.tape-inner{
+  display:inline-block;animation:scroll 22s linear infinite;
+  font-size:var(--fs-small);font-weight:var(--fw-strong);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--mist);
+}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-.credit-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)}
-.cs{background:var(--black);padding:32px 28px}
-.cs-n{font-size:52px;font-weight:700;color:rgba(56,40,235,.2);line-height:1;margin-bottom:10px}
-.cs h3{font-size:16px;font-weight:700;margin-bottom:10px}
-.cs p{font-size:13px;color:var(--muted);line-height:1.7}
-.cs .cs-example{
-  margin-top:14px;padding:12px 14px;
-  background:rgba(56,40,235,.08);border:1px solid rgba(56,40,235,.2);
-  font-size:12px;color:var(--off);line-height:1.5;
+/* ════════════════════════════════════════════════════════════════════════
+   SECTION 9 — PROOF  (Fog section, white cards)
+   ════════════════════════════════════════════════════════════════════════ */
+.proof{background:var(--fog);padding:var(--sp-9) var(--gutter);border-top:var(--hairline) solid var(--mist)}
+.proof-inner{max-width:var(--shell);margin:0 auto}
+.proof-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:var(--sp-6);flex-wrap:wrap;gap:var(--sp-3)}
+.proof-cols{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:var(--hairline);
+  background:var(--mist);border:var(--hairline) solid var(--mist);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:var(--sp-6);
+}
+.pc{background:var(--white);padding:var(--sp-6) var(--sp-5)}
+.pc-icon{display:block;margin-bottom:var(--sp-4);color:var(--blue)}
+.pc-icon svg{width:32px;height:32px;stroke:currentColor}
+.pc h3{
+  font-size:var(--fs-h3);font-weight:var(--fw-h3);
+  line-height:var(--lh-h3);letter-spacing:var(--ls-h3);
+  color:var(--navy);margin-bottom:var(--sp-3);
+}
+.pc p{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);
+}
+.proof-close{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);border-left:3px solid var(--red);
+  padding-left:var(--sp-4);max-width:var(--measure);
 }
 
-/* FAQ */
-.faq-section{background:var(--navy3);padding:72px 40px}
-.faq-inner{max-width:800px;margin:0 auto}
-.faq-hdr{margin-bottom:40px}
-.faq-hdr h2{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-0.5px}
-.faq-item{border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden}
+/* ════════════════════════════════════════════════════════════════════════
+   SECTION 10 — FAQ  (white page, Mist row separators)
+   ════════════════════════════════════════════════════════════════════════ */
+.faq-section{background:var(--white);padding:var(--sp-9) var(--gutter)}
+.faq-inner{max-width:var(--shell-text);margin:0 auto}
+.faq-hdr{margin-bottom:var(--sp-6)}
+.faq-item{border-bottom:var(--hairline) solid var(--mist);overflow:hidden}
 .faq-q{
   display:flex;justify-content:space-between;align-items:center;
-  padding:20px 0;cursor:pointer;font-size:15px;font-weight:700;
-  color:var(--white);gap:16px;background:none;border:none;
-  width:100%;text-align:left;font-family:var(--font);transition:color .2s;
+  gap:var(--sp-3);width:100%;text-align:left;cursor:pointer;
+  background:none;border:none;font-family:var(--font);
+  font-size:var(--fs-h3);font-weight:var(--fw-h3);
+  line-height:var(--lh-h3);letter-spacing:var(--ls-h3);
+  color:var(--navy);padding:var(--sp-4) 0;min-height:var(--tap);
+  transition:color var(--t-base);
 }
-.faq-q:hover{color:var(--red)}
-.faq-icon{font-size:20px;color:var(--blue);flex-shrink:0;transition:transform .2s}
+.faq-q:hover{color:var(--blue)}
+.faq-icon{
+  font-size:var(--fs-h3);line-height:1;color:var(--blue);
+  flex-shrink:0;transition:transform var(--t-base);
+}
 .faq-item.open .faq-icon{transform:rotate(45deg)}
 .faq-a{
-  font-size:14px;color:var(--muted);line-height:1.8;
-  max-height:0;overflow:hidden;transition:max-height .35s ease,padding .2s;
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);
+  max-height:0;overflow:hidden;
+  transition:max-height var(--t-slow) ease,padding var(--t-base);
 }
-.faq-item.open .faq-a{max-height:1200px;padding:0 0 20px}
+.faq-item.open .faq-a{max-height:1200px;padding:0 0 var(--sp-4)}
 
-/* ══════════════════════════════════════
-   PANEL 3 — CONVERSION
-══════════════════════════════════════ */
-#panel-3{background:var(--navy2)}
-
+/* ════════════════════════════════════════════════════════════════════════
+   SECTIONS 11 & 12 — FORM AND CONFIRMATION — NAVY BAND 3 of 3
+   The band closes the page in place of a footer; the form itself is a
+   white card on top of it so every field keeps Ink-on-white legibility.
+   ════════════════════════════════════════════════════════════════════════ */
 .conv-wrap{
-  max-width:1060px;margin:0 auto;padding:72px 40px 80px;
-  display:grid;grid-template-columns:1fr 460px;gap:64px;align-items:start;
+  background:var(--navy);color:var(--white);
+  padding-block:var(--sp-9);
+  display:grid;grid-template-columns:1fr 460px;gap:var(--sp-8);align-items:start;
 }
-.conv-left .tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
-.conv-left h2{font-size:clamp(30px,4vw,50px);font-weight:700;letter-spacing:-0.5px;line-height:1.05;margin-bottom:16px}
-.conv-left h2 em{color:var(--red);font-style:normal}
-.conv-left .cbody{font-size:15px;color:var(--off);line-height:1.8;margin-bottom:32px}
-
-/* credit accumulator viz */
-.acc-box{background:var(--black);border:1px solid rgba(56,40,235,.25);padding:24px;margin-bottom:28px}
-.acc-title{font-size:12px;color:var(--muted);margin-bottom:14px;font-style:italic}
-.acc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px}
-.acc-month{height:26px;background:rgba(56,40,235,.12);border-radius:2px}
-.acc-month.filled{background:var(--blue);animation:fill .4s ease forwards}
-@keyframes fill{from{opacity:.3;transform:scaleY(.5)}to{opacity:1;transform:scaleY(1)}}
-.acc-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.acc-legend strong{color:var(--off)}
-
-.plan-badge-box{
-  background:var(--black);border:1px solid rgba(255,255,255,.07);
-  padding:16px 20px;display:flex;align-items:center;
-  justify-content:space-between;margin-bottom:6px;gap:12px;
+.conv-left .tag{color:var(--mist);display:block;margin-bottom:var(--sp-3)}
+.conv-left h2{
+  font-size:var(--fs-h1);font-weight:var(--fw-h1);
+  line-height:var(--lh-h1);letter-spacing:var(--ls-h1);
+  color:var(--mist);margin-bottom:var(--sp-3);max-width:var(--measure-tight);
 }
-.pbb-name{font-size:17px;font-weight:700}
-.pbb-detail{font-size:11px;color:var(--muted)}
-.pbb-price{font-size:26px;font-weight:700;color:var(--red);flex-shrink:0}
-.change-btn{
-  font-size:11px;color:var(--muted);text-decoration:underline;
-  cursor:pointer;border:none;background:none;font-family:var(--font);
-  margin-bottom:24px;display:block;
+.conv-left h2 em{color:var(--white);font-style:normal}
+.conv-left .cbody{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--mist);margin-bottom:var(--sp-6);max-width:var(--measure);
 }
+.next-label{color:var(--mist);margin-bottom:var(--sp-1);display:block}
 
-.steps-list{list-style:none;margin-bottom:0}
+.steps-list{list-style:none}
 .sl-item{
-  display:flex;gap:14px;align-items:flex-start;
-  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;gap:var(--sp-3);align-items:flex-start;
+  padding:var(--sp-3) 0;border-bottom:var(--hairline) solid rgb(var(--white-rgb) / .16);
 }
 .sl-item:last-child{border-bottom:none}
 .sl-num{
   width:28px;height:28px;border-radius:50%;
-  border:1px solid var(--blue);color:var(--blue);
+  border:var(--hairline) solid var(--mist);color:var(--mist);
   display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:700;flex-shrink:0;
+  font-size:var(--fs-small);font-weight:var(--fw-strong);
+  line-height:1;flex-shrink:0;
 }
-.sl-title{font-size:14px;font-weight:700;margin-bottom:3px}
-.sl-body{font-size:12px;color:var(--muted);line-height:1.6}
+.sl-title{
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);color:var(--white);
+}
+.sl-body{
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--mist);max-width:var(--measure);
+}
 
-/* form */
-.form-box{background:var(--black);border:1px solid rgba(255,255,255,.08);padding:36px 32px}
+/* form card — white on the navy band */
+.form-box{
+  background:var(--white);border:var(--hairline) solid var(--mist);
+  border-radius:var(--radius);padding:var(--sp-6);
+}
 .fb-top{
-  background:var(--blue);margin:-36px -32px 26px;
-  padding:14px 22px;display:flex;align-items:center;justify-content:space-between;
+  background:var(--navy);margin:calc(var(--sp-6) * -1) calc(var(--sp-6) * -1) var(--sp-5);
+  padding:var(--sp-3) var(--sp-4);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);
 }
-.fbt-name{font-size:15px;font-weight:700}
-.fbt-price{font-size:19px;font-weight:700}
-.fb-chg{
-  font-size:11px;color:rgba(255,255,255,.55);text-decoration:underline;
-  cursor:pointer;border:none;background:none;font-family:var(--font);
-  margin-bottom:20px;display:block;
+.fbt-name{
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);color:var(--white);
 }
-.form-box h3{font-size:21px;font-weight:700;margin-bottom:5px}
-.form-box .fsub{font-size:13px;color:var(--muted);margin-bottom:22px}
+.fbt-price{
+  font-size:var(--fs-h3);font-weight:var(--fw-h3);
+  line-height:var(--lh-h3);letter-spacing:var(--ls-h3);color:var(--white);
+}
 
-.lead-form{display:flex;flex-direction:column;gap:13px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fg{display:flex;flex-direction:column;gap:5px}
-.fg label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.fg input,.fg select{
-  background:var(--navy);border:1px solid rgba(255,255,255,.1);
-  color:var(--white);padding:12px 13px;
-  font-family:var(--font);font-size:13px;
-  outline:none;transition:border-color .2s;
+.lead-form{display:flex;flex-direction:column;gap:var(--sp-3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+.fg{display:flex;flex-direction:column;gap:var(--sp-1)}
+.fg label{
+  font-size:var(--fs-caption);font-weight:var(--fw-caption);
+  line-height:var(--lh-caption);letter-spacing:var(--ls-caption);
+  text-transform:uppercase;color:var(--slate);
+}
+/* Steel borders — 3.08:1 on white, which clears the 3:1 non-text rule.
+   Placeholder text is Steel too, per the guide; the value the visitor
+   types is Ink at 14.94:1. */
+.fg input,.fg select,.fg textarea{
+  background:var(--white);
+  border:var(--hairline) solid var(--steel);border-radius:var(--radius);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  padding:var(--sp-2) var(--sp-3);min-height:var(--tap);
+  outline:none;transition:border-color var(--t-base),box-shadow var(--t-base);
   width:100%;appearance:none;-webkit-appearance:none;
 }
-.fg input:focus,.fg select:focus{border-color:var(--blue)}
-.fg select option{background:var(--black)}
-
-.submit-btn{
-  width:100%;padding:17px;
-  background:var(--red);border:none;color:var(--white);
-  font-family:var(--font);font-weight:700;font-size:17px;
-  cursor:pointer;text-transform:uppercase;letter-spacing:.5px;
-  transition:background .2s,transform .15s;margin-top:4px;
+.fg textarea{min-height:94px;resize:vertical}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--steel);opacity:1}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--blue);box-shadow:0 0 0 3px rgb(var(--blue-rgb) / .18);
 }
-.submit-btn:hover{background:var(--red2);transform:translateY(-2px)}
-.submit-btn:disabled{background:#444;cursor:not-allowed;transform:none}
-.form-note{font-size:10px;color:rgba(143,168,196,.4);text-align:center;margin-top:8px;line-height:1.6}
-
-.success-box{display:none;text-align:center;padding:44px 20px}
-.success-box .ico{display:block;margin-bottom:14px}
-.success-box h2{font-size:26px;font-weight:700;color:var(--red);margin-bottom:10px}
-.success-box p{font-size:14px;color:var(--muted);line-height:1.7}
-
-@media(max-width:900px){
-  .aw-hero{grid-template-columns:1fr}
-  .why-grid{grid-template-columns:1fr}
-  .reviews{grid-template-columns:1fr}
-  .timeline-row{grid-template-columns:repeat(2,1fr)}
-  .plans-grid{grid-template-columns:1fr}
-  .credit-steps{grid-template-columns:1fr}
-  .conv-wrap{grid-template-columns:1fr}
-  .form-row{grid-template-columns:1fr}
-  .calc-facts{grid-template-columns:1fr}
-  .tab-row{grid-template-columns:1fr}
-  .acc-grid{grid-template-columns:repeat(4,1fr)}
-}
-
-/* ════════════════════════════════════════════════════════════
-   COMMERCIAL ADDITIONS
-   New rules only — every rule above is unchanged from the
-   residential build so this page reads as its sibling.
-   ════════════════════════════════════════════════════════════ */
-
-/* anchor offset so the fixed nav never covers a section heading */
-.anchor{scroll-margin-top:80px}
-
-/* ── HEADER: nav links, tappable phone, CTA, scroll progress ── */
-.nav-links{display:flex;align-items:center;gap:26px;margin-right:28px}
-.nav-links a{
-  font-size:11px;letter-spacing:2px;text-transform:uppercase;
-  color:var(--muted);text-decoration:none;transition:color .2s;white-space:nowrap;
-}
-.nav-links a:hover{color:var(--white)}
-.nav-phone{
-  display:inline-flex;align-items:center;gap:8px;
-  color:var(--white);text-decoration:none;
-  font-size:15px;font-weight:700;letter-spacing:.5px;
-  padding:10px 8px;margin-right:16px;transition:color .2s;
-}
-.nav-phone svg{width:17px;height:17px;stroke:var(--blue);flex-shrink:0}
-.nav-phone:hover{color:var(--blue)}
-a.nav-cta{
-  display:inline-flex;align-items:center;justify-content:center;
-  background:var(--red);color:var(--white);text-decoration:none;
-  font-family:var(--font);font-weight:700;font-size:11px;
-  letter-spacing:1.5px;text-transform:uppercase;
-  padding:13px 20px;transition:background .2s;white-space:nowrap;
-}
-a.nav-cta:hover{background:var(--red2)}
-.scroll-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.05)}
-.scroll-prog .prog-fill{width:0;transition:width .08s linear}
-
-/* anchors wearing existing button styles */
-a.btn-blue,a.btn-outline,a.dc-cta,a.plan-btn{text-decoration:none}
-a.plan-btn{display:block;text-align:center}
-
-/* ── HERO: single column + three-stat bar ── */
-.aw-hero.solo{grid-template-columns:1fr;gap:0;padding-bottom:44px}
-.aw-hero.solo .lead{max-width:760px}
-.stat-bar{
-  max-width:1060px;margin:0 auto;padding:0 40px 76px;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
-}
-.stat{
-  background:rgba(56,40,235,.08);border:1px solid rgba(56,40,235,.2);
-  border-top:3px solid var(--blue);padding:28px 24px;
-}
-.stat .sv{font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1;margin-bottom:12px;letter-spacing:-1px}
-.stat.is-red .sv{color:var(--red)}
-.stat.is-red{border-top-color:var(--red)}
-.stat.is-blue .sv{color:var(--blue)}
-.stat .sl{font-size:12px;color:var(--muted);line-height:1.65}
-
-/* ── PROPERTY-TYPE SELECTOR (replaces the credit calculator) ── */
-.tab-row.five{grid-template-columns:repeat(5,1fr)}
-.tab-row.five .tp{font-size:14px;letter-spacing:-.2px;line-height:1.3;margin-bottom:6px}
-.tab-row.five .tn{line-height:1.4}
-.prop-pane{display:none}
-.prop-pane.active{display:block}
-.prop-quote{
-  background:rgba(56,40,235,.08);border:1px solid rgba(56,40,235,.2);
-  border-left:3px solid var(--blue);padding:26px 28px;
-  font-size:15px;color:var(--off);line-height:1.85;
-}
-.prop-quote strong{color:var(--white);font-weight:700}
-.selector-close{
-  margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);
-  font-size:15px;color:var(--off);line-height:1.75;text-align:center;font-style:italic;
-}
-
-/* ── VIDEO PLACEHOLDER (no commercial footage on file yet) ── */
-.video-ph{
-  width:100%;min-height:260px;aspect-ratio:16/9;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  background:
-    linear-gradient(160deg,rgba(56,40,235,.10) 0%,transparent 55%),
-    linear-gradient(200deg,var(--navy) 0%,var(--navy2) 55%,var(--black2) 100%);
-}
-.video-ph .ph-mark{
-  width:66px;height:66px;border-radius:50%;
-  border:1px solid rgba(56,40,235,.55);background:rgba(56,40,235,.12);
-  display:flex;align-items:center;justify-content:center;
-}
-.video-ph .ph-mark::after{
-  content:'';width:0;height:0;margin-left:6px;
-  border-left:16px solid rgba(255,255,255,.45);
-  border-top:10px solid transparent;border-bottom:10px solid transparent;
-}
-.video-ph .ph-text{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-align:center;padding:0 24px}
-
-/* ── FOUNDER LETTER (new section — no residential equivalent) ── */
-.letter{background:var(--navy3);padding:80px 40px;border-top:1px solid rgba(255,255,255,.05)}
-.letter-inner{max-width:940px;margin:0 auto}
-.letter-grid{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start;margin-top:34px}
-.letter-ph{
-  width:200px;height:236px;background:var(--black);
-  border:1px solid rgba(255,255,255,.08);
-  display:flex;align-items:center;justify-content:center;
-}
-.letter-ph span{font-size:40px;font-weight:700;color:rgba(56,40,235,.55);letter-spacing:3px}
-.letter-name{margin-top:16px;font-size:15px;font-weight:700}
-.letter-title{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
-.letter-body{border-left:3px solid var(--red);padding-left:30px}
-.letter-body p{font-size:16px;color:var(--off);line-height:1.9;margin-bottom:22px}
-.letter-body p:last-of-type{margin-bottom:0}
-.letter-sig{font-size:15px;font-weight:700;color:var(--white);margin-top:26px}
-
-/* ── FOUR-PILLAR INSPECTION EXTRAS ── */
-.why-grid.pillars .wc-icon svg{width:32px;height:32px}
-.diff-card.wide{margin-top:32px}
-.diff-card.wide .dc-body{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:22px 24px}
-.diff-card.wide .dc-row{border-bottom:none;padding:10px 0}
-.diff-card.wide .dc-title{line-height:1.5;font-weight:700}
-.callout{
-  margin-top:30px;background:rgba(56,40,235,.08);
-  border:1px solid rgba(56,40,235,.25);border-left:3px solid var(--blue);
-  padding:22px 26px;font-size:14px;color:var(--off);line-height:1.8;
-}
-.callout strong{color:var(--white)}
-
-/* ── CREDIT SECTION EXTRAS ── */
-.cb-scenario.wide{margin:0 0 40px}
-.cb-scenario-row{gap:16px}
-.cb-scenario-row .sr-label{flex:1;line-height:1.5}
-.cb-scenario-total{gap:16px}
-.cb-scenario-total .st-val.txt{font-size:19px;text-align:right;line-height:1.35}
-.not-insurance{
-  margin-top:2px;background:var(--black);border:1px solid rgba(255,49,49,.3);
-  border-left:3px solid var(--red);padding:22px 26px;
-  font-size:15px;color:var(--off);line-height:1.75;
-}
-.not-insurance strong{color:var(--white)}
-
-/* ── SINGLE PRICING BLOCK (replaces the three residential tiers) ── */
-.plans-grid.single{grid-template-columns:minmax(0,580px);justify-content:center}
-.plans-grid.single .plan{cursor:default}
-.plans-grid.single .plan:hover{transform:none;border-color:var(--blue)}
-.price-lead{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.plan-terms{font-size:14px;color:var(--off);margin-bottom:24px;line-height:1.6}
-.plan-foot{font-size:13px;color:var(--muted);line-height:1.8;margin-top:4px}
-.plan-multi{
-  margin-top:18px;background:rgba(56,40,235,.1);border-left:2px solid var(--blue);
-  padding:14px 16px;font-size:13px;color:var(--off);line-height:1.65;
-}
-/* sizing only — colour is left to the existing .plan.featured .plan-btn
-   rules so this CTA behaves exactly like the residential featured button */
-a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
-
-/* ── PROOF: three-column block ── */
-.proof-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);margin-bottom:34px}
-.pc{background:var(--black);padding:34px 30px}
-.pc-icon{display:block;margin-bottom:18px}
-.pc-icon svg{width:32px;height:32px;stroke:var(--blue)}
-.pc h3{font-size:18px;font-weight:700;margin-bottom:12px;line-height:1.25}
-.pc p{font-size:13px;color:var(--muted);line-height:1.8}
-.proof-close{font-size:14px;color:var(--off);line-height:1.85;border-left:3px solid var(--red);padding-left:24px;max-width:840px}
-
-/* ── FORM: textarea, select caret, fine print, error state ── */
-.fg textarea{
-  background:var(--navy);border:1px solid rgba(255,255,255,.1);
-  color:var(--white);padding:12px 13px;
-  font-family:var(--font);font-size:13px;line-height:1.6;
-  outline:none;transition:border-color .2s;
-  width:100%;min-height:94px;resize:vertical;
-}
-.fg textarea:focus{border-color:var(--blue)}
+.fg select option{background:var(--white);color:var(--ink)}
 /* appearance:none strips the native caret — draw one back or a phone
    user cannot tell a select from a text input */
 .fg select{
   background-image:
-    linear-gradient(45deg,transparent 50%,var(--muted) 50%),
-    linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    linear-gradient(45deg,transparent 50%,var(--slate) 50%),
+    linear-gradient(135deg,var(--slate) 50%,transparent 50%);
   background-position:calc(100% - 19px) calc(50% - 2px),calc(100% - 14px) calc(50% - 2px);
   background-size:5px 5px,5px 5px;background-repeat:no-repeat;
   padding-right:36px;
 }
-.next-label{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
-.form-note.fp{font-size:11px;color:rgba(143,168,196,.62);text-align:left;line-height:1.75;margin-top:14px}
-.error-box{
-  display:none;margin-top:18px;padding:26px 22px;text-align:center;
-  background:rgba(255,49,49,.07);border:1px solid rgba(255,49,49,.35);
-}
-.error-box h3{font-size:18px;font-weight:700;color:var(--red);margin-bottom:10px}
-.error-box p{font-size:14px;color:var(--off);line-height:1.75}
-.error-box .call-btn{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  margin-top:18px;padding:16px;background:var(--red);color:var(--white);
-  font-weight:700;font-size:18px;letter-spacing:.5px;text-decoration:none;
-  transition:background .2s;
-}
-.error-box .call-btn:hover{background:var(--red2)}
-.error-box .call-btn svg{width:20px;height:20px;stroke:var(--white);flex-shrink:0}
-.success-box a.tel{color:var(--white);font-weight:700;text-decoration:none;border-bottom:1px solid var(--red);white-space:nowrap}
 
-/* ══════════════════════════════════════
-   MOBILE — this funnel is reached by QR code from a printed
-   brochure, so assume a phone, one hand, standing outside.
-   Verified at 375px.
-   ══════════════════════════════════════ */
+.submit-btn{
+  width:100%;background:var(--red);color:var(--white);
+  border:var(--hairline) solid var(--red);border-radius:var(--radius);
+  font-family:var(--font);
+  font-size:var(--fs-body);font-weight:var(--fw-strong);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  padding:var(--sp-4);min-height:var(--tap);cursor:pointer;
+  transition:filter var(--t-base),transform var(--t-fast);margin-top:var(--sp-1);
+}
+.submit-btn:hover{filter:brightness(.9);transform:translateY(-2px)}
+.submit-btn:disabled{
+  background:var(--mist);border-color:var(--steel);color:var(--slate);
+  cursor:not-allowed;transform:none;filter:none;
+}
+.form-note{
+  font-size:var(--fs-small);font-weight:var(--fw-small);
+  line-height:var(--lh-small);letter-spacing:var(--ls-small);
+  color:var(--slate);text-align:center;margin-top:var(--sp-2);
+}
+.form-note.fp{text-align:left;margin-top:var(--sp-3);max-width:var(--measure)}
+
+/* confirmation — Clear Green is the success state */
+.success-box{display:none;text-align:center;padding:var(--sp-7) var(--sp-4)}
+.success-box .ico{display:block;margin-bottom:var(--sp-3);color:var(--success)}
+.success-box .ico svg{margin:0 auto;stroke:currentColor}
+.success-box h2{
+  font-size:var(--fs-h2);font-weight:var(--fw-h2);
+  line-height:var(--lh-h2);letter-spacing:var(--ls-h2);
+  color:var(--success);margin-bottom:var(--sp-2);
+}
+.success-box p{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);margin:0 auto;
+}
+.success-box a.tel{
+  color:var(--red);font-weight:var(--fw-strong);text-decoration:none;
+  border-bottom:var(--hairline) solid var(--red);white-space:nowrap;
+}
+
+/* submit failure — Signal Red doubles as the error state */
+.error-box{
+  display:none;margin-top:var(--sp-4);padding:var(--sp-5);text-align:center;
+  background:var(--white);border:var(--hairline) solid var(--red);
+  border-radius:var(--radius);
+}
+.error-box h3{
+  font-size:var(--fs-h3);font-weight:var(--fw-h3);
+  line-height:var(--lh-h3);letter-spacing:var(--ls-h3);
+  color:var(--error);margin-bottom:var(--sp-2);
+}
+.error-box p{
+  font-size:var(--fs-body);font-weight:var(--fw-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  color:var(--ink);max-width:var(--measure);margin:0 auto;
+}
+.error-box .call-btn{
+  display:flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  margin-top:var(--sp-4);padding:var(--sp-3);min-height:var(--tap);
+  background:var(--red);color:var(--white);
+  border:var(--hairline) solid var(--red);border-radius:var(--radius);
+  font-size:var(--fs-h3);font-weight:var(--fw-h3);
+  line-height:var(--lh-h3);letter-spacing:var(--ls-h3);
+  text-decoration:none;transition:filter var(--t-base);
+}
+.error-box .call-btn:hover{filter:brightness(.9)}
+.error-box .call-btn svg{width:var(--fs-h3);height:var(--fs-h3);stroke:currentColor;flex-shrink:0}
+
+/* ════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   Type steps down by re-declaring the seven size tokens — no element
+   ever leaves the scale, and no one-off size is introduced.
+   ════════════════════════════════════════════════════════════════════════ */
+@media(max-width:1100px){
+  :root{--fs-display:56px;--fs-h1:38px;--fs-h2:28px;--fs-h3:22px}
+}
+
 @media(max-width:900px){
-  /* the original 900px block stacks .why-grid/.plans-grid/.credit-steps but
-     never .cb-blocks — it stayed 2-up at every width. The commercial credit
-     blocks carry a 3-icon composite that blows past a 160px column, so stack
-     it here rather than touching the rule above. */
+  :root{
+    --fs-display:44px;--fs-h1:32px;--fs-h2:25px;--fs-h3:20px;
+    --gutter:24px;
+  }
+  .why-grid{grid-template-columns:1fr}
+  .plans-grid{grid-template-columns:1fr}
+  .conv-wrap{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .tab-row,.tab-row.five{grid-template-columns:1fr}
   .cb-blocks{grid-template-columns:1fr}
-  .tab-row.five{grid-template-columns:1fr}
-  .letter-grid{grid-template-columns:1fr;gap:30px}
-  .letter-ph{width:100%;max-width:260px;height:200px}
+  .letter-grid{grid-template-columns:1fr;gap:var(--sp-5)}
+  img.letter-ph,.letter-ph{width:100%;max-width:240px;height:auto;aspect-ratio:1}
   .proof-cols{grid-template-columns:1fr}
   .diff-card.wide .dc-body{grid-template-columns:1fr}
-  .stat-bar{grid-template-columns:1fr;padding-bottom:56px}
+  .stat-bar{grid-template-columns:1fr;padding-bottom:var(--sp-8)}
 }
 
-/* nav becomes two rows: identity + tappable phone, then a
-   full-bleed CTA the thumb cannot miss */
+/* nav becomes two rows: identity + tappable phone, then a full-bleed
+   CTA the thumb cannot miss */
 @media(max-width:820px){
-  .topnav{height:auto;flex-wrap:wrap;padding:9px 16px 0;row-gap:0}
+  .topnav{height:auto;flex-wrap:wrap;padding:var(--sp-1) var(--gutter-sm) 0;row-gap:0}
   .nav-links{display:none}
-  .nav-logo{font-size:15px;margin-right:auto}
-  .nav-phone{margin-right:0;min-height:44px;font-size:16px}
-  a.nav-cta{flex:0 0 100%;margin:9px -16px 0;padding:16px;font-size:11px;letter-spacing:2px}
+  .nav-phone{margin-right:0}
+  a.nav-cta{flex:0 0 100%;margin:var(--sp-1) calc(var(--gutter-sm) * -1) 0;padding:var(--sp-3);border-left:0;border-right:0}
   .scroll-prog{height:2px}
-  .panel{padding-top:108px}
-  .anchor{scroll-margin-top:118px}
+  .panel{padding-top:112px}
+  .anchor{scroll-margin-top:124px}
 }
 
 @media(max-width:560px){
-  .aw-hero{padding:44px 20px 32px}
-  .stat-bar{padding:0 20px 48px}
-  .stat{padding:22px 18px}
-  .video-section,.why-diff,.proof,.credit-benefits,.credit-how,.faq-section,.letter{padding-left:20px;padding-right:20px}
-  .video-section,.letter{padding-top:56px;padding-bottom:56px}
-  .why-diff,.proof,.credit-how,.faq-section{padding-top:56px;padding-bottom:56px}
-  .credit-benefits{padding-top:60px;padding-bottom:60px}
-  .calc-section{padding:56px 20px 44px}
-  .plans-section{padding:0 20px 56px}
-  .conv-wrap{padding:56px 20px 64px;gap:44px}
-  .calc-card{padding:24px 18px}
-  .why-card{padding:28px 22px}
-  .cb-block{padding:34px 22px}
-  .cs,.pc{padding:26px 22px}
-  .plan{padding:30px 22px}
-  .letter-body{padding-left:18px}
-  .prop-quote{padding:22px 20px;font-size:14.5px}
-  .callout,.not-insurance,.proof-close{padding-left:18px;padding-right:18px}
-  .proof-close{padding-right:0}
-  .cb-scenario{padding:18px 16px}
-  .cb-scenario-row{font-size:12.5px}
-  .cb-scenario-total .st-val.txt{font-size:16px}
-  .form-box{padding:26px 20px}
-  .fb-top{margin:-26px -20px 24px;padding:14px 18px}
-  .faq-q{font-size:14.5px;padding:18px 0}
-  .plan-price{font-size:42px}
-  .tab{padding:16px 12px}
+  :root{
+    --fs-display:36px;--fs-h1:27px;--fs-h2:22px;--fs-h3:18px;
+    --gutter:var(--gutter-sm);
+    --sp-9:56px;--sp-8:44px;--sp-7:36px;--sp-6:28px;
+  }
+  .aw-hero,.stat-bar,.conv-wrap{padding-inline:var(--gutter-sm)}
+  .calc-card{padding:var(--sp-4)}
+  .why-card{padding:var(--sp-5) var(--sp-4)}
+  .cb-block{padding:var(--sp-5) var(--sp-4)}
+  .pc{padding:var(--sp-5) var(--sp-4)}
+  .plan{padding:var(--sp-5) var(--sp-4)}
+  .letter-body{padding-left:var(--sp-4)}
+  .prop-quote,.callout,.not-insurance,.plan-multi{padding:var(--sp-4)}
+  .proof-close{padding-left:var(--sp-4)}
+  .form-box{padding:var(--sp-4)}
+  .fb-top{margin:calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) var(--sp-4);padding:var(--sp-3)}
+  .cb-scenario-row,.cb-scenario-total{flex-wrap:wrap}
+  .cb-scenario-total .st-val.txt{text-align:left}
+  /* one-handed, standing outside, reached by QR code from the printed
+     brochure — the hero CTAs go full width so the thumb cannot miss */
+  .btn-row{flex-direction:column;align-items:stretch}
+  .btn-blue,.btn-outline{width:100%;padding-inline:var(--sp-4)}
+}
+
+@media(max-width:380px){
+  :root{--fs-display:31px;--fs-h1:24px;--fs-h2:20px;--fs-h3:17px}
+  .btn-blue,.btn-outline{padding-inline:var(--sp-2)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
 </style>
 </head>
@@ -723,14 +1129,14 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
 <nav class="topnav">
   <div class="nav-logo">Mr. Restore <span>Advantage</span></div>
   <div class="nav-links">
-    <a href="#risk">The Risk</a>
-    <a href="#inspect">What We Inspect</a>
-    <a href="#program">The Program</a>
+    <a href="#risk">The risk</a>
+    <a href="#inspect">What we inspect</a>
+    <a href="#program">The program</a>
     <a href="#faq">FAQ</a>
   </div>
   <!-- click-to-call: a facility manager with a problem right now will call, not fill out a form -->
   <a class="nav-phone" href="tel:+18776317576"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>877-631-7576</a>
-  <a class="nav-cta" href="#assessment">Request Free Assessment</a>
+  <a class="nav-cta" href="#assessment">Request free assessment</a>
   <div class="scroll-prog"><div class="prog-fill" id="prog-fill"></div></div>
 </nav>
 
@@ -741,10 +1147,10 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   ═══════════════════════════════════ -->
   <div class="aw-hero solo">
     <div>
-      <div class="eyebrow">Commercial Property Protection · DFW · Amarillo · Oklahoma City</div>
+      <div class="eyebrow">Commercial property protection · DFW · Amarillo · Oklahoma City</div>
       <h1>
-        When the Building Goes Down,
-        <span class="accent">So Does the Business</span>
+        When the building goes down,
+        <span class="accent">so does the business</span>
       </h1>
       <p class="lead">
         The average commercial water loss shuts down operations for 7 to 10 days. For most
@@ -753,8 +1159,8 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
         happens — and puts restoration credit in your account in case it happens anyway.
       </p>
       <div class="btn-row">
-        <a class="btn-blue" href="#assessment">Request My Free Assessment →</a>
-        <a class="btn-outline" href="#risk">See What It Costs to Go Dark</a>
+        <a class="btn-blue" href="#assessment">Request my free assessment →</a>
+        <a class="btn-outline" href="#risk">See what it costs to go dark</a>
       </div>
     </div>
   </div>
@@ -781,8 +1187,8 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   ═══════════════════════════════════ -->
   <div class="calc-section anchor" id="risk">
     <div class="section-center">
-      <div class="sc-tag">The Real Cost</div>
-      <h2>The Repair Bill Is <em>Not the Expensive Part</em></h2>
+      <div class="sc-tag">The real cost</div>
+      <h2>The repair bill is <em>not the expensive part</em></h2>
       <p>Every commercial water loss has two invoices. The one from the restoration company,
         and the one nobody sends you — the revenue that stopped, the tenants who called, the
         payroll that ran while the doors were closed. Select your property type to see what a
@@ -791,19 +1197,19 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
     <div class="calc-card">
       <div class="tab-row five">
         <div class="tab active" onclick="selectProperty('retail',this)">
-          <span class="tp">$10,000–$50,000</span><span class="tn">Retail / Storefront</span>
+          <span class="tp">$10,000–$50,000</span><span class="tn">Retail / storefront</span>
         </div>
         <div class="tab" onclick="selectProperty('restaurant',this)">
-          <span class="tp">$25,000–$100,000+</span><span class="tn">Restaurant / Food Service</span>
+          <span class="tp">$25,000–$100,000+</span><span class="tn">Restaurant / food service</span>
         </div>
         <div class="tab" onclick="selectProperty('logistics',this)">
-          <span class="tp">$250,000+</span><span class="tn">Logistics / Industrial / Warehouse</span>
+          <span class="tp">$250,000+</span><span class="tn">Logistics / industrial / warehouse</span>
         </div>
         <div class="tab" onclick="selectProperty('office',this)">
-          <span class="tp">In the Millions</span><span class="tn">Office Building / Campus</span>
+          <span class="tp">In the millions</span><span class="tn">Office building / campus</span>
         </div>
         <div class="tab" onclick="selectProperty('hoa',this)">
-          <span class="tp">Special Assessment</span><span class="tn">HOA / Multifamily / Association</span>
+          <span class="tp">Special assessment</span><span class="tn">HOA / multifamily / association</span>
         </div>
       </div>
 
@@ -883,17 +1289,17 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   <!-- ═══════════════════════════════════
        5 — CLINT'S LETTER
        New section. No residential equivalent.
-       PHOTO PLACEHOLDER: drop a portrait in the repo root as
-       clint-junell.jpg, then replace the <div class="letter-ph">
-       block with <img class="letter-ph" src="clint-junell.jpg"
-       alt="Clint Junell, CEO, Mr. Restore"/>
+       Portrait: "Clint Headshot 2026.png" in the repo root. The file is
+       2000×2000 and ~1.6 MB — have it exported at 400×400 for the web
+       before this goes live; a QR-code visitor on cell data pays for
+       every byte of it.
   ═══════════════════════════════════ -->
   <div class="letter">
     <div class="letter-inner">
-      <div class="section-tag">From Our Founder</div>
+      <div class="section-tag">From our founder</div>
       <div class="letter-grid">
         <div>
-          <div class="letter-ph"><span>CJ</span></div>
+          <img class="letter-ph" src="Clint%20Headshot%202026.png" width="200" height="200" loading="lazy" decoding="async" alt="Clint Junell, CEO of Mr. Restore"/>
           <div class="letter-name">Clint Junell</div>
           <div class="letter-title">CEO, Mr. Restore</div>
         </div>
@@ -919,8 +1325,8 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   ═══════════════════════════════════ -->
   <div class="why-diff anchor" id="inspect">
     <div class="why-inner">
-      <div class="section-tag">What We Inspect</div>
-      <h2>What a <em>Commercial</em> Inspection Actually Covers</h2>
+      <div class="section-tag">What we inspect</div>
+      <h2>What a <em>commercial</em> inspection actually covers</h2>
       <p class="sub">Our IICRC-certified inspectors run a quarterly multi-point inspection across
         your entire property using professional thermal imaging. We're looking for four things —
         the four conditions that precede almost every commercial loss we're called out to.</p>
@@ -959,7 +1365,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
       </div>
 
       <div class="diff-card wide">
-        <div class="dc-head"><p>Also Included Every Visit</p></div>
+        <div class="dc-head"><p>Also included every visit</p></div>
         <div class="dc-body">
           <div class="dc-row">
             <span class="dc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
@@ -984,8 +1390,8 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   <div class="credit-benefits">
     <div class="cb-inner">
       <div class="cb-header">
-        <div class="section-tag" style="color:var(--red)">The Credit</div>
-        <h2>Every Dollar You Pay <em>Comes Back</em></h2>
+        <div class="section-tag">The credit</div>
+        <h2>Every dollar you pay <em>comes back</em></h2>
         <p>100% of your monthly payment accumulates as restoration credit. If a covered water,
           fire, or storm event ever occurs and Mr. Restore performs the work, that credit applies
           directly against your mitigation cost or your deductible.
@@ -996,7 +1402,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
       </div>
 
       <div class="cb-scenario wide">
-        <div class="sc-label">Example Scenario</div>
+        <div class="sc-label">Example scenario</div>
         <div class="cb-scenario-row">
           <span class="sr-label">Credit accumulated, 24 months at $499</span>
           <span class="sr-val">$11,976</span>
@@ -1013,7 +1419,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
 
       <div class="cb-blocks">
         <div class="cb-block">
-          <span class="cb-block-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,49,49,.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <span class="cb-block-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
           <h3>Your credit builds continuously for as long as your agreement stays active.</h3>
           <p>It doesn't reset each year, and it doesn't disappear when you use part of it — if a
             covered event costs less than your balance, the surplus carries forward toward the next
@@ -1021,7 +1427,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
             returns to zero.</p>
         </div>
         <div class="cb-block">
-          <span class="cb-block-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,49,49,.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+          <span class="cb-block-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
           <h3>Changing properties?</h3>
           <p>Your credit follows you, not the building. If you sell one property and acquire another
             while your subscription stays continuously active, your full balance transfers to the
@@ -1039,14 +1445,14 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
        8 — THE PROGRAM
        Single pricing block. Replaces the three residential tiers.
   ═══════════════════════════════════ -->
-  <div class="plans-section anchor" id="program" style="padding-top:80px">
+  <div class="plans-section anchor" id="program">
     <div class="plans-header">
       <h3>Advantage <em>Commercial</em></h3>
     </div>
     <div class="plans-grid single">
       <div class="plan featured">
         <div class="price-lead">Starting at</div>
-        <div class="plan-price"><sup>$</sup>499<span style="font-size:20px;font-weight:400;color:var(--muted)">/month</span></div>
+        <div class="plan-price"><sup>$</sup>499<span class="per">/month</span></div>
         <div class="plan-terms">12-month term · Custom quoted by property</div>
         <ul class="plan-features">
           <li>Quarterly multi-point inspections</li>
@@ -1062,14 +1468,14 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
           pressure.</p>
         <div class="plan-multi">Managing more than one property? We quote portfolios custom, as a
           single agreement with one point of contact.</div>
-        <a class="plan-btn solid" href="#assessment">Get My Custom Quote →</a>
+        <a class="plan-btn solid" href="#assessment">Get my custom quote →</a>
       </div>
     </div>
   </div>
 
   <!-- credential bar -->
   <div class="tape">
-    <span class="tape-inner">IICRC CERTIFIED · FULLY INSURED · BBB ACCREDITED A+ SINCE 2015 · 6× BEST OF DENTON COUNTY · 4.9★ FROM 1,000+ REVIEWS · 60-MINUTE AVERAGE DFW RESPONSE · IICRC CERTIFIED · FULLY INSURED · BBB ACCREDITED A+ SINCE 2015 · 6× BEST OF DENTON COUNTY · 4.9★ FROM 1,000+ REVIEWS · 60-MINUTE AVERAGE DFW RESPONSE ·&nbsp;</span>
+    <span class="tape-inner">IICRC Certified · Fully insured · BBB Accredited A+ since 2015 · 6× Best of Denton County · 4.9★ from 1,000+ reviews · 60-minute average DFW response · IICRC Certified · Fully insured · BBB Accredited A+ since 2015 · 6× Best of Denton County · 4.9★ from 1,000+ reviews · 60-minute average DFW response ·&nbsp;</span>
   </div>
 
   <!-- ═══════════════════════════════════
@@ -1080,26 +1486,26 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
       <div class="proof-header">
         <div>
           <div class="section-tag">Proof</div>
-          <h2>Trusted Across North Texas and Oklahoma</h2>
+          <h2>Trusted across North Texas and Oklahoma</h2>
         </div>
       </div>
       <div class="proof-cols">
         <div class="pc">
           <span class="pc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
-          <h3>18 Years, One Owner</h3>
+          <h3>18 years, one owner</h3>
           <p>Mr. Restore has operated under the same ownership since 2008. We're not a franchise,
             and we're not a national call center — the person who answers your call works in your
             metro.</p>
         </div>
         <div class="pc">
           <span class="pc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-          <h3>2,500+ Properties Restored</h3>
+          <h3>2,500+ properties restored</h3>
           <p>Residential and commercial, across five offices and 60+ cities in two states. We've
             seen how these buildings fail, which is what makes the inspection worth something.</p>
         </div>
         <div class="pc">
           <span class="pc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-          <h3>Mitigation and Rebuild, One Company</h3>
+          <h3>Mitigation and rebuild, one company</h3>
           <p>Most restoration companies dry the building and hand you to a general contractor. We
             do both. One contract, one point of contact, from the 2 a.m. call to the final
             walkthrough — which is the difference between reopening in seven days and reopening in
@@ -1177,7 +1583,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
   <div class="conv-wrap anchor" id="assessment">
     <div class="conv-left">
       <div class="tag">Step 1 of 1</div>
-      <h2>Request Your <em>Free</em> Property Assessment</h2>
+      <h2>Request your <em>free</em> property assessment</h2>
       <p class="cbody">No cost, no obligation. A Mr. Restore Advantage specialist will contact you
         within one business day to schedule a walkthrough of your property.</p>
 
@@ -1210,7 +1616,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
     <div>
       <div class="form-box">
         <div class="fb-top">
-          <div class="fbt-name">Free Property Assessment</div>
+          <div class="fbt-name">Free property assessment</div>
           <div class="fbt-price">$0</div>
         </div>
 
@@ -1280,7 +1686,7 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
           <input type="hidden" name="funnelSource" value="commercial"/>
           <input type="hidden" name="funnelStage" value="Conversion"/>
 
-          <button type="submit" class="submit-btn" id="submit-btn">Request My Free Assessment →</button>
+          <button type="submit" class="submit-btn" id="submit-btn">Request my free assessment →</button>
           <p class="form-note fp">Not insurance. Your assessment is free with no obligation. By
             submitting you consent to be contacted by Mr. Restore Advantage. We never sell your
             information.</p>
@@ -1288,8 +1694,8 @@ a.plan-btn.solid{margin-top:24px;padding:17px;font-size:16px}
 
         <!-- 12 — CONFIRMATION. Shown only on a genuine 2xx from the webhook. -->
         <div class="success-box" id="success-box">
-          <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-          <h2>Your Assessment Is Booked.</h2>
+          <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+          <h2>Your assessment is booked.</h2>
           <p>A Mr. Restore Advantage specialist will contact you within one business day to
             schedule your walkthrough. In the meantime, if you have an active water, fire, or
             storm emergency, don't wait for us to call — dial
@@ -1393,7 +1799,7 @@ async function submitForm(e){
     document.getElementById('success-box').style.display = 'block';
   }else{
     btn.disabled = false;
-    btn.textContent = 'Request My Free Assessment →';
+    btn.textContent = 'Request my free assessment →';
     errBox.style.display = 'block';
     errBox.scrollIntoView({behavior:'smooth', block:'center'});
   }
