@@ -299,15 +299,20 @@ img{max-width:100%;height:auto;display:block}
 .nav-phone svg{width:var(--fs-h3);height:var(--fs-h3);stroke:var(--mist);flex-shrink:0}
 .nav-phone:hover{color:var(--mist)}
 
-/* Primary CTA on the navy nav band. White fill with a navy label:
-   15.58:1 for the label and the same 15.58:1 for the fill against the
-   band, so the component reads on its own and needs no hairline to
-   carry its boundary. Red fill stays red on light sections, where it
-   passes on its own. */
+/* Primary CTA. Red fill is a permitted accent use — the brand guide is
+   explicit that Signal Red is the primary-CTA colour.
+
+   >>> THE MIST HAIRLINE IS LOAD-BEARING. DO NOT REMOVE IT. <<<
+   Signal Red on navy measures 2.65:1, below the 3:1 non-text minimum on
+   its own. The 3:1 rule is about whether a component boundary is
+   perceivable, and the Mist hairline satisfies it properly at 11.08:1
+   against the band. The white label sits on red at 5.88:1. Strip the
+   hairline and the button loses its only conforming boundary — it is
+   not decorative, and it is not dead code. */
 a.nav-cta{
   display:inline-flex;align-items:center;justify-content:center;
-  background:var(--white);color:var(--navy);text-decoration:none;
-  border:var(--hairline) solid var(--white);
+  background:var(--red);color:var(--white);text-decoration:none;
+  border:var(--hairline) solid var(--mist);
   font-family:var(--font);
   font-size:var(--fs-small);font-weight:var(--fw-strong);
   line-height:var(--lh-small);letter-spacing:var(--ls-small);
@@ -367,11 +372,13 @@ a.nav-cta:hover{filter:brightness(.9)}
 
 .btn-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
 
-/* Primary CTA on the navy hero band — same white fill / navy label as the nav. */
+/* Primary CTA on navy — same red fill / Mist boundary logic as the nav.
+   The Mist hairline here is load-bearing for the same reason: it is what
+   carries this button's boundary at 11.08:1. Do not remove it. */
 .btn-blue{
   display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
-  background:var(--white);color:var(--navy);
-  border:var(--hairline) solid var(--white);border-radius:var(--radius);
+  background:var(--red);color:var(--white);
+  border:var(--hairline) solid var(--mist);border-radius:var(--radius);
   font-family:var(--font);
   font-size:var(--fs-body);font-weight:var(--fw-strong);
   line-height:var(--lh-body);letter-spacing:var(--ls-body);
